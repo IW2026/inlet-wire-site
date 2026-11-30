@@ -39,6 +39,11 @@ upcoming_shows:
     city: "White Rock, BC"
     start_date: 2027-01-23
     ticket_url: "https://bluefrogstudios.ca/products/jimi-jan-2027"
+  - title: "Jimi and David Wilcox"
+    venue: "OLG Stage at Fallsview Casino"
+    city: "Niagara Falls, ON"
+    start_date: 2027-04-10
+    ticket_url: "https://www.bandsintown.com/e/1041032571"
 ---
 
 You might recognize Vancouver guitarist and songwriter Jimi from her guitar-looping videos and solos online. Her song "Leather Jacket" even made its way into the Toronto Blue Jays' home-run celebrations.

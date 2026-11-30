@@ -29,6 +29,8 @@ const episodes = defineCollection({
     artist_bandcamp: z.string().url().optional(),
     artist_spotify: z.string().url().optional(),
     artist_patreon: z.string().url().optional(),
+    artist_tiktok: z.string().url().optional(),
+    artist_apple_music: z.string().url().optional(),
     // Local SEO / entity fields — data prep only; not yet displayed on site.
     city: z.string().optional(),
     region: z.string().optional(),

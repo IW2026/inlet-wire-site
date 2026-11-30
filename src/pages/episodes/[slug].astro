@@ -158,6 +158,8 @@ const artistSameAs = [
   ep.data.artist_facebook,
   ep.data.artist_bandcamp,
   ep.data.artist_patreon,
+  ep.data.artist_tiktok,
+  ep.data.artist_apple_music,
 ].filter(Boolean);
 const artistPlace = ep.data.city
   ? {
@@ -315,6 +317,7 @@ const breadcrumbJsonLd = {
         {ep.data.spotify_episode_id ? (
           <div class="player-wrap">
             <iframe
+              title={`Listen to ${ep.data.artist} on Inlet Wire (Spotify player)`}
               class="spotify-embed compact"
               src={`https://open.spotify.com/embed/episode/${ep.data.spotify_episode_id}?utm_source=generator&theme=0`}
               loading="lazy"
@@ -396,7 +399,7 @@ const breadcrumbJsonLd = {
     </section>
 
     <!-- Article body -->
-    <section>
+    <section class="episode-body">
       <div class="container prose">
         <Content />
       </div>
@@ -435,7 +438,7 @@ const breadcrumbJsonLd = {
     <!-- Artist links + Transcript link -->
     <section>
       <div class="container prose">
-        {(ep.data.artist_website || ep.data.artist_instagram || ep.data.artist_spotify || ep.data.artist_youtube || ep.data.artist_facebook || ep.data.artist_bandcamp || ep.data.artist_patreon) && (
+        {(ep.data.artist_website || ep.data.artist_instagram || ep.data.artist_spotify || ep.data.artist_youtube || ep.data.artist_facebook || ep.data.artist_bandcamp || ep.data.artist_patreon || ep.data.artist_tiktok || ep.data.artist_apple_music) && (
           <div class="listen-on artist-links">
             <span class="listen-on-label">Find {ep.data.artist} on</span>
             {ep.data.artist_website && (
@@ -480,6 +483,18 @@ const breadcrumbJsonLd = {
                 Patreon
               </a>
             )}
+            {ep.data.artist_tiktok && (
+              <a class="listen-on-btn" href={ep.data.artist_tiktok} target="_blank" rel="noopener">
+                <img class="listen-on-icon" src="/icons/tiktok.svg" alt="" aria-hidden="true" />
+                TikTok
+              </a>
+            )}
+            {ep.data.artist_apple_music && (
+              <a class="listen-on-btn" href={ep.data.artist_apple_music} target="_blank" rel="noopener">
+                <img class="listen-on-icon" src="/icons/music-note.svg" alt="" aria-hidden="true" />
+                Apple Music
+              </a>
+            )}
           </div>
         )}
         {hasTranscript && (
@@ -519,6 +534,7 @@ const breadcrumbJsonLd = {
         <div class="container prose">
           <h2>Featured playlist</h2>
           <iframe
+            title="Featured playlist on Spotify"
             class="spotify-embed playlist"
             src={`https://open.spotify.com/embed/playlist/${ep.data.featured_playlist_id}?utm_source=generator`}
             loading="lazy"

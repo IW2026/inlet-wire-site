@@ -33,6 +33,12 @@ topics:
   - "studio production"
   - "live performance"
   - "Bar Stars & Beauty Queens"
+upcoming_shows:
+  - title: "Jimi at Blue Frog Studios"
+    venue: "Blue Frog Studios"
+    city: "White Rock, BC"
+    start_date: 2027-01-23
+    ticket_url: "https://bluefrogstudios.ca/products/jimi-jan-2027"
 ---
 
 You might recognize Vancouver guitarist and songwriter Jimi from her guitar-looping videos and solos online. Her song "Leather Jacket" even made its way into the Toronto Blue Jays' home-run celebrations.

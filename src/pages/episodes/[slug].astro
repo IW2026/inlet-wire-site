@@ -98,7 +98,10 @@ const artistPhotos = photoLetters
 // "over" many hours before it actually happens for anyone west of UTC.
 function showCutoff(s: { start_date: Date; end_date?: Date }) {
   const cutoff = new Date(s.end_date ?? s.start_date);
+  // Keep the show up until noon UTC the next day (4 or 5 AM in BC), so a
+  // show stays listed through the whole evening it happens.
   cutoff.setUTCDate(cutoff.getUTCDate() + 1);
+  cutoff.setUTCHours(12, 0, 0, 0);
   return cutoff;
 }
 const upcomingShows = (ep.data.upcoming_shows ?? [])

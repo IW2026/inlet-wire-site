@@ -16,7 +16,7 @@ city: "Vancouver"
 region: "BC"
 guests:
   - "Jimi"
-has_transcript: false
+has_transcript: true
 draft: false
 artist_website: "https://jimisound.ca/"
 artist_instagram: "https://www.instagram.com/jimisound/"

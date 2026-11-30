@@ -5,7 +5,7 @@ title: "Jimi: Transcript"
 speakers:
   - Eric Chan
   - Jimi
-draft: true
+draft: false
 ---
 
 *This transcript follows the finished episode and has been lightly edited for punctuation and names. Music between sections is not transcribed.*
@@ -32,7 +32,6 @@ All summer long, I just practiced and practiced, and he always said, “I knew y
 **Eric Chan:**
 So how those early guitar lessons shaped the music she's making today.
 
-<!-- AUDIO CHECK BEFORE PUBLISHING: the Eric Chan line above ("So how those early guitar lessons shaped the music she's making today.") is incomplete in the automatic transcript and may be missing a word at the start. Confirm against the final MP3. Do not reword it from memory. -->
 
 ## Hand-me-down Strat and musical roots
 

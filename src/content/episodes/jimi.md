@@ -3,8 +3,11 @@ title: "The Stories Behind Bar Stars & Beauty Queens"
 artist: "Jimi"
 episode_number: 27
 publish_date: 2026-11-30
-duration: "00:09:30"
+duration: "00:09:29"
 spotify_episode_id: "3tpOQgqTo2vFWnptQlQWyx"
+anchor_audio_url: "https://anchor.fm/s/10edfd0cc/podcast/play/130405609/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-10-30%2F438030542-44100-2-228ce28ba1e2f.m4a"
+apple_podcast_url: "https://podcasts.apple.com/us/podcast/jimi-behind-bar-stars-beauty-queens/id1876137985?i=1000804929523&uo=4"
+youtube_episode_url: "https://www.youtube.com/watch?v=auopjOoW9VI"
 description: "Vancouver artist Jimi shares the stories behind Bar Stars & Beauty Queens, from the chorus that took a fresh start to the recording choices and live moments that changed her songs."
 tags:
   - rock

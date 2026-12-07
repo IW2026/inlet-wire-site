@@ -33,6 +33,8 @@ music_videos:
     title: "Heartbreak Hotel"
   - youtube_id: "PmeEmND5VBc"
     title: "Sexy Tonight"
+  - youtube_id: "nM5pJr88ARg"
+    title: "The Pull of a Young Man's Eyes"
 seo_title: "Camellia Grove Interview: Waiting Room Music"
 seo_description: "Camellia Grove is Kevin McCarthy's Vancouver band. He talks about coming back to music, a hard year in 2025, and how Waiting Room Music came together."
 topics:

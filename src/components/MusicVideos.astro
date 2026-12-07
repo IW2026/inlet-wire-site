@@ -34,7 +34,7 @@ const { artist, videos } = Astro.props;
             rel="noopener"
             data-yt-id={v.youtube_id}
             data-yt-title={`${artist}: ${v.title} (music video)`}
-            aria-label={`Play the ${v.title} music video by ${artist}`}
+            aria-label={`Play “${v.title}”, music video by ${artist}`}
           >
             <img
               src={`https://i.ytimg.com/vi/${v.youtube_id}/hqdefault.jpg`}

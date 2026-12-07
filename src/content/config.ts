@@ -57,6 +57,12 @@ const episodes = defineCollection({
     // Hand-picked related episodes (slugs). Shown first in "More like this",
     // then the automatic matches fill any remaining spots.
     related: z.array(z.string()).optional(),
+    // Artist music videos from their own YouTube channel, shown after the
+    // article as click-to-play embeds (see components/MusicVideos.astro).
+    music_videos: z.array(z.object({
+      youtube_id: z.string().regex(/^[A-Za-z0-9_-]{11}$/),
+      title: z.string(),
+    })).optional(),
     // "From the episode" gallery — editorial carousel slides.
     // Slides with is_cta_slide: true are suppressed on the website
     // (they are Instagram-only CTAs like "Listen on inletwire.com").

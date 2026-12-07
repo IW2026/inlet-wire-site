@@ -2,6 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCollection, type CollectionEntry } from "astro:content";
 import FollowCTA from "../../components/FollowCTA.astro";
+import MusicVideos from "../../components/MusicVideos.astro";
 import NewsletterSignup from "../../components/NewsletterSignup.astro";
 import { regionForCity, genresForTags, durationLabel, isoDuration } from "../../lib/taxonomy";
 import { existsSync } from "node:fs";
@@ -407,6 +408,11 @@ const breadcrumbJsonLd = {
         <Content />
       </div>
     </section>
+
+    <!-- Music videos -->
+    {ep.data.music_videos && ep.data.music_videos.length > 0 && (
+      <MusicVideos artist={ep.data.artist} videos={ep.data.music_videos} />
+    )}
 
     <!-- Upcoming shows -->
     {upcomingShows.length > 0 && (

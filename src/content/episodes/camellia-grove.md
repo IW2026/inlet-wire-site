@@ -27,6 +27,12 @@ artist_instagram: "https://www.instagram.com/camellia.grove"
 artist_spotify: "https://open.spotify.com/artist/3l7nRfcfNfR4tYswReRFUT"
 artist_bandcamp: "https://camelliagrove.bandcamp.com/"
 artist_apple_music: "https://music.apple.com/us/artist/camellia-grove/1450663158"
+artist_youtube: "https://www.youtube.com/@camelliagrovemusic"
+music_videos:
+  - youtube_id: "d74IYKg3L7k"
+    title: "Heartbreak Hotel"
+  - youtube_id: "PmeEmND5VBc"
+    title: "Sexy Tonight"
 seo_title: "Camellia Grove Interview: Waiting Room Music"
 seo_description: "Camellia Grove is Kevin McCarthy's Vancouver band. He talks about coming back to music, a hard year in 2025, and how Waiting Room Music came together."
 topics:

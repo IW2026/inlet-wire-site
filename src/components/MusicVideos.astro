@@ -1,0 +1,133 @@
+---
+/**
+ * MusicVideos — the artist's music videos, embedded from YouTube.
+ *
+ * Add a `music_videos` list to an episode's frontmatter:
+ *
+ *   music_videos:
+ *     - youtube_id: "d74IYKg3L7k"
+ *       title: "Heartbreak Hotel"
+ *
+ * Each video shows as a thumbnail with a play button. The YouTube player
+ * (youtube-nocookie.com) only loads when someone presses play, so the page
+ * stays light and no YouTube cookies are set before that. Without
+ * JavaScript, the thumbnail is a plain link to the video on YouTube.
+ * Only add videos from the artist's own channel.
+ */
+interface Props {
+  artist: string;
+  videos: { youtube_id: string; title: string }[];
+}
+const { artist, videos } = Astro.props;
+---
+
+<section class="music-videos-section" aria-labelledby="musicVideosTitle">
+  <div class="container prose">
+    <h2 id="musicVideosTitle">{videos.length > 1 ? "Music videos" : "Music video"}</h2>
+    <div class="music-videos">
+      {videos.map((v) => (
+        <figure class="music-video">
+          <a
+            class="music-video-frame"
+            href={`https://www.youtube.com/watch?v=${v.youtube_id}`}
+            target="_blank"
+            rel="noopener"
+            data-yt-id={v.youtube_id}
+            data-yt-title={`${artist}: ${v.title} (music video)`}
+            aria-label={`Play the ${v.title} music video by ${artist}`}
+          >
+            <img
+              src={`https://i.ytimg.com/vi/${v.youtube_id}/hqdefault.jpg`}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              width="480"
+              height="360"
+            />
+            <span class="music-video-play" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
+            </span>
+          </a>
+          <figcaption>“{v.title}”</figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  /* Global on purpose: the player is added by script and would miss scoped styles. */
+  .music-videos {
+    display: grid;
+    gap: var(--gap-lg);
+    margin-top: 1.25rem;
+  }
+  .music-video {
+    margin: 0;
+  }
+  .music-video-frame {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 9;
+    background: var(--ink);
+    overflow: hidden;
+    border: 0;
+    text-decoration: none;
+  }
+  .music-video-frame img,
+  .music-video-frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    object-fit: cover;
+  }
+  .music-video-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 68px;
+    height: 68px;
+    margin: -34px 0 0 -34px;
+    display: grid;
+    place-items: center;
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 50%;
+    transition: transform 0.15s ease;
+  }
+  .music-video-frame:hover .music-video-play,
+  .music-video-frame:focus-visible .music-video-play {
+    transform: scale(1.08);
+  }
+  .music-video-frame:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+  }
+  .music-video figcaption {
+    margin-top: 0.6rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+</style>
+
+<script>
+  // Swap the thumbnail for the real player only when someone presses play.
+  document.querySelectorAll<HTMLAnchorElement>("[data-yt-id]").forEach((link) => {
+    link.addEventListener("click", (e) => {
+      e.preventDefault();
+      const iframe = document.createElement("iframe");
+      iframe.src = `https://www.youtube-nocookie.com/embed/${link.dataset.ytId}?autoplay=1&rel=0`;
+      iframe.title = link.dataset.ytTitle || "Music video";
+      iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      iframe.allowFullscreen = true;
+      iframe.referrerPolicy = "strict-origin-when-cross-origin";
+      const wrap = document.createElement("div");
+      wrap.className = link.className;
+      wrap.appendChild(iframe);
+      link.replaceWith(wrap);
+      iframe.focus();
+    });
+  });
+</script>

@@ -1,15 +1,13 @@
 ---
 title: "Kevin McCarthy on music, uncertainty, and Waiting Room Music"
 artist: "Camellia Grove"
-# ── TO ADD BEFORE PUBLISHING ──────────────────────────────────────────────────
-# Episode artwork: /images/episodes/ep-28-cover.jpg (+ .webp) and the
-# 1200x630 share card /images/og/ep-28.jpg. Not in the repo yet.
-# anchor_audio_url and apple_podcast_url once the episode is in the RSS feed
-# and on Apple Podcasts. youtube_episode_url if there is one.
 episode_number: 28
 publish_date: 2026-12-07
-duration: "00:15:21"
+duration: "00:15:20"
 spotify_episode_id: "0ddF6ZhWUaHN993STqBwtW"
+anchor_audio_url: "https://anchor.fm/s/10edfd0cc/podcast/play/130878954/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-7%2F438684610-44100-2-8c29254918e8e8.m4a"
+apple_podcast_url: "https://podcasts.apple.com/us/podcast/kevin-mccarthy-camellia-grove-finding-his-way-back-to-music/id1876137985?i=1000806231193&uo=4"
+youtube_episode_url: "https://www.youtube.com/watch?v=r-z_pX1dQV8"
 description: "Kevin McCarthy of Vancouver band Camellia Grove on the songs that wouldn't leave him alone, a hard stretch in 2025, and how Waiting Room Music came together."
 tags:
   - band

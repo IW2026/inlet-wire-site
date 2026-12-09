@@ -275,6 +275,7 @@ const podcastJsonLd = {
           {latest.data.spotify_episode_id ? (
             <iframe
               class="spotify-embed"
+              title={`Spotify player: ${latest.data.artist} on Inlet Wire`}
               src={`https://open.spotify.com/embed/episode/${latest.data.spotify_episode_id}?utm_source=generator`}
               loading="lazy"
               allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"

@@ -32,6 +32,8 @@ music_videos:
     title: "Spider on the Moon"
   - youtube_id: "Z6fFPySw7_0"
     title: "Can You See It Now"
+  - youtube_id: "ceGiGhfs6rA"
+    title: "Turn Into a Crisp"
 ---
 
 Leah Abramson is back with new music under The Abramson Singers name, but this episode is not really about a simple return.

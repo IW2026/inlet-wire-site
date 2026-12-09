@@ -26,6 +26,10 @@ draft: false
 has_transcript: true
 artist_instagram: "https://www.instagram.com/tobaccobrown/"
 artist_bandcamp: "https://tobaccobrown.bandcamp.com/"
+artist_youtube: "https://www.youtube.com/channel/UCSbNqi9zP_54gp0gUw-YBZQ"
+music_videos:
+  - youtube_id: "Hni8t4lZl-4"
+    title: "Ice Cream Sundae"
 ---
 
 A lot of this conversation with Kevan from Tobacco Brown feels like it comes down to slowly figuring out what was always there.

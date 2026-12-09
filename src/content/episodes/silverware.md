@@ -26,6 +26,10 @@ has_transcript: true
 artist_website: "https://silverwareband.com/"
 artist_instagram: "https://www.instagram.com/silverware_band/"
 artist_bandcamp: "https://silverware-band.bandcamp.com/"
+artist_youtube: "https://www.youtube.com/channel/UCYyRq4vOlFHBxL--zZyH8cA"
+music_videos:
+  - youtube_id: "ifzmz-m4sY0"
+    title: "Lavender"
 ---
 
 ## Silverware Started as a Friend Group. Then the Band Got Real.

@@ -26,6 +26,9 @@ artist_instagram: "https://www.instagram.com/pinebarren.music/"
 artist_bandcamp: "https://pinebarren.bandcamp.com/"
 artist_facebook: "https://www.facebook.com/pinebarren.music"
 artist_youtube: "https://www.youtube.com/@pinebarren3968"
+music_videos:
+  - youtube_id: "2An5GDwY_gk"
+    title: "Something on a Sunday"
 ---
 
 <!--

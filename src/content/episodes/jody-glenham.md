@@ -27,6 +27,15 @@ artist_instagram: "https://www.instagram.com/summerwitch/"
 artist_bandcamp: "https://jodyglenham.bandcamp.com/"
 artist_facebook: "https://www.facebook.com/jodyglenham/"
 artist_youtube: "https://www.youtube.com/@JodyGlenham"
+music_videos:
+  - youtube_id: "l_A2TDAYUoM"
+    title: "Overtime"
+  - youtube_id: "a8S4-edM1wk"
+    title: "Love Deficiency Syndrome"
+  - youtube_id: "7NBYdrn5FBk"
+    title: "Good Fruit"
+  - youtube_id: "DivQ5SgHZ5E"
+    title: "China Shop"
 ---
 
 Some records do not need to shout to say something big. That is what came through in this Inlet Wire conversation around *Still Here*.

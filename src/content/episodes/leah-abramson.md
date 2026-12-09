@@ -26,6 +26,10 @@ artist_website: "https://www.leahabramson.com/"
 artist_instagram: "https://www.instagram.com/leahabe/"
 artist_bandcamp: "https://theabramsonsingers.bandcamp.com/"
 artist_facebook: "https://www.facebook.com/abramsonsingers/"
+artist_youtube: "https://www.youtube.com/channel/UC_P4dSp7Rxk9CnX5Zv5UlaA"
+music_videos:
+  - youtube_id: "Z6fFPySw7_0"
+    title: "Can You See It Now"
 ---
 
 Leah Abramson is back with new music under The Abramson Singers name, but this episode is not really about a simple return.

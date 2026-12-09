@@ -27,6 +27,14 @@ has_transcript: true
 artist_website: "https://www.whereisblush.com/"
 artist_instagram: "https://www.instagram.com/whereisblush/"
 artist_bandcamp: "https://whereisblush.bandcamp.com/"
+artist_youtube: "https://www.youtube.com/channel/UCIt7dfkkbk0txlKkwMYT2Qw"
+music_videos:
+  - youtube_id: "QxTrPsHbZ6Q"
+    title: "Seasons"
+  - youtube_id: "-yR2Olgxfwk"
+    title: "Wrong Answers Only"
+  - youtube_id: "XvJcq465S5s"
+    title: "Nice"
 ---
 
 Some bands begin with a plan. This one didn't.

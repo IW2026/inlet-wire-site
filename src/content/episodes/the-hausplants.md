@@ -31,6 +31,10 @@ upcoming_shows:
     city: "Vancouver, BC"
     start_date: 2026-12-05
     ticket_url: "https://gigpit.ca/shows/event:dH51pnz643w"
+artist_youtube: "https://www.youtube.com/channel/UCGNG__8rnOqRgwS40U8KdoA"
+music_videos:
+  - youtube_id: "OVnqyJb42as"
+    title: "Hypocrite"
 ---
 
 <!--

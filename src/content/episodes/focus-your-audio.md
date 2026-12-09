@@ -28,6 +28,9 @@ artist_facebook: "https://www.facebook.com/officialfyamusic"
 artist_spotify: "https://open.spotify.com/artist/6w3jlOmjXGUk2GgNUYW5By"
 artist_youtube: "https://www.youtube.com/channel/UCbRkoI0u81jKliHNIyglV0Q"
 youtube_episode_url: "https://www.youtube.com/watch?v=cwxHa7HXRAY"
+music_videos:
+  - youtube_id: "eZ0HUxU3k0U"
+    title: "The Long Goodbye"
 ---
 
 Focus Your Audio is a Vancouver duo made up of Sarah and Bobby, and on this episode they talk about how a partnership like theirs actually works day to day.

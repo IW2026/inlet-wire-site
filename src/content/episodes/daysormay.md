@@ -36,6 +36,9 @@ upcoming_shows:
     city: "Lake Country, BC"
     start_date: 2026-11-27
     ticket_url: "https://www.ticketseller.ca/tickets/event/daysormay"
+music_videos:
+  - youtube_id: "14BE35xOb2I"
+    title: "STREETFIGHT"
 ---
 
 When I sat down with **daysormay**, I did not want to start with the usual band origin story.

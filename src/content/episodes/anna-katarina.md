@@ -23,6 +23,10 @@ artist_instagram: "https://www.instagram.com/annakatarinamusic/"
 artist_facebook: "https://www.facebook.com/annakatarinamusic/"
 artist_bandcamp: "https://annakatarina.bandcamp.com/"
 artist_spotify: "https://open.spotify.com/artist/3wUofml5k6dhBcD5OKPLup"
+artist_youtube: "https://www.youtube.com/channel/UC_TL7DlLO8PlCejcmR63wlQ"
+music_videos:
+  - youtube_id: "oyJfAylOZnM"
+    title: "Riptide"
 ---
 
 In this episode of Inlet Wire, Anna Katarina talks about her album *While I Was Dreaming*, a record she describes through the idea that life happens while you are busy making plans.

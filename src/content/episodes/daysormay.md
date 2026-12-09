@@ -39,6 +39,12 @@ upcoming_shows:
 music_videos:
   - youtube_id: "14BE35xOb2I"
     title: "STREETFIGHT"
+  - youtube_id: "jzglsWWCppQ"
+    title: "DELETER (Live)"
+  - youtube_id: "0c9kqAODJIQ"
+    title: "EVERYBODY"
+  - youtube_id: "xeplLYhXoro"
+    title: "Ego"
 ---
 
 When I sat down with **daysormay**, I did not want to start with the usual band origin story.

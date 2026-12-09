@@ -33,6 +33,16 @@ upcoming_shows:
     city: "Vancouver, BC"
     start_date: 2026-11-27
     ticket_url: "https://www.eventbrite.com/e/gnawing-live-ep-release-ft-hillsboro-jian-kitten-co-land-assembly-tickets-2004146824101"
+artist_youtube: "https://www.youtube.com/channel/UCJo51mxwmOfWTyPLNIUCTgg"
+music_videos:
+  - youtube_id: "-9W3df-DKmA"
+    title: "acid horror"
+  - youtube_id: "Oqdc9P0Y-6g"
+    title: "woah"
+  - youtube_id: "zfvkPxfhqXA"
+    title: "HotGirlTM"
+  - youtube_id: "iKpMWMl7eB4"
+    title: "A Party in Your Name"
 ---
 
 This Inlet Wire episode with Nima from Hillsboro gets into a band that seems to be seeing itself more clearly.

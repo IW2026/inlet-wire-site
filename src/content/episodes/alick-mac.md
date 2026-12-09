@@ -36,6 +36,10 @@ upcoming_shows:
     city: "Calgary, AB"
     start_date: 2026-12-02
     ticket_url: "https://www.studiobell.ca/whats-on/event/ae-west-artist-extravaganza-showcase-2026/"
+artist_youtube: "https://www.youtube.com/channel/UCLh8It3syk3q9WXZEk6OnQg"
+music_videos:
+  - youtube_id: "y-rcIp07Q54"
+    title: "Phone Tag"
 ---
 
 Alick Mac talks about songwriting like a journal.

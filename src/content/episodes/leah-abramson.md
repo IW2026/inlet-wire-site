@@ -28,6 +28,8 @@ artist_bandcamp: "https://theabramsonsingers.bandcamp.com/"
 artist_facebook: "https://www.facebook.com/abramsonsingers/"
 artist_youtube: "https://www.youtube.com/channel/UC_P4dSp7Rxk9CnX5Zv5UlaA"
 music_videos:
+  - youtube_id: "td9HsZLgaRU"
+    title: "Spider on the Moon"
   - youtube_id: "Z6fFPySw7_0"
     title: "Can You See It Now"
 ---

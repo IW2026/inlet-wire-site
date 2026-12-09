@@ -40,6 +40,12 @@ gallery:
   - src: "/images/episodes/ep-15-gallery-6.png"
     alt: "Follow Inlet Wire — listen at inletwire.com (Instagram CTA slide — suppressed on web)"
     is_cta_slide: true
+artist_youtube: "https://www.youtube.com/channel/UCdGiUrRIF-6ORDD8YGqQbbg"
+music_videos:
+  - youtube_id: "6CRwX97GSi0"
+    title: "How Long Is the Winter?"
+  - youtube_id: "mfZyD642ey4"
+    title: "Wicm"
 ---
 
 This episode with Francis Baptiste goes deeper than a story about getting back into music.

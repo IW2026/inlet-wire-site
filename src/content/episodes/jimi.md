@@ -46,6 +46,8 @@ upcoming_shows:
     ticket_url: "https://www.bandsintown.com/e/1041032571"
 artist_youtube: "https://www.youtube.com/channel/UC3g5EhUi4QnNnjzwI0EVgdg"
 music_videos:
+  - youtube_id: "L2zgjAtBnQY"
+    title: "Death Of You"
   - youtube_id: "VUQjO-gtq1k"
     title: "Bar Stars & Beauty Queens"
 ---

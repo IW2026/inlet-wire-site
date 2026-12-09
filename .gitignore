@@ -9,8 +9,12 @@ dist/
 .env
 .env.local
 .env.production
-../sync.env
-../subscribers.xlsx
+.env.*
+!.env.example
+.gh-token
+*.pem
+*.key
+subscribers*.xlsx
 
 # Stray nested repo — must never be committed
 inlet/

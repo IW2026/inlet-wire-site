@@ -11,10 +11,13 @@ import fs from "fs";
 import path from "path";
 
 // ── Spotify app credentials ──────────────────────────────────────
-const CLIENT_ID     = "dae92fe6ba1b4c5ab997ee7b35be663c";
-const CLIENT_SECRET = "c7ea909a7508493ab59cae6b13cf060c";
-const SHOW_ID       = "2BTlbhjjXBsV6MECUSUWwY"; // Inlet Wire show
-const MARKET        = "CA";
+// Secrets come from .env (see .env.example). Never hard-code them here.
+import { requireEnv } from "./lib/env.mjs";
+import { PODCAST } from "../site.config.mjs";
+const { SPOTIFY_CLIENT_ID: CLIENT_ID, SPOTIFY_CLIENT_SECRET: CLIENT_SECRET } =
+  requireEnv("SPOTIFY_CLIENT_ID", "SPOTIFY_CLIENT_SECRET");
+const SHOW_ID = PODCAST.spotifyShowId; // Inlet Wire show
+const MARKET  = PODCAST.spotifyMarket;
 
 // ── Paths ────────────────────────────────────────────────────────
 const EPISODES_DIR = new URL("../src/content/episodes/", import.meta.url).pathname;

@@ -6,12 +6,16 @@
  *   node scripts/fetch-playlist-info.mjs
  */
 
-const CLIENT_ID     = "dae92fe6ba1b4c5ab997ee7b35be663c";
-const CLIENT_SECRET = "c7ea909a7508493ab59cae6b13cf060c";
+import { requireEnv } from "./lib/env.mjs";
+import { PLAYLISTS as IDS } from "../site.config.mjs";
+
+// Secrets come from .env (see .env.example). Never hard-code them here.
+const { SPOTIFY_CLIENT_ID: CLIENT_ID, SPOTIFY_CLIENT_SECRET: CLIENT_SECRET } =
+  requireEnv("SPOTIFY_CLIENT_ID", "SPOTIFY_CLIENT_SECRET");
 
 const PLAYLISTS = [
-  { id: "3o9Iy26RGOBBHNUxe8MXrO", label: "Featured playlist" },
-  { id: "1De8QSqbYa15p5gXO78PDl", label: "All episodes playlist" },
+  { id: IDS.soundOfBC, label: "Featured playlist" },
+  { id: IDS.allEpisodes, label: "All episodes playlist" },
 ];
 
 const creds = Buffer.from(`${CLIENT_ID}:${CLIENT_SECRET}`).toString("base64");

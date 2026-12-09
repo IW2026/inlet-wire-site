@@ -9,19 +9,78 @@ const published = (await getCollection("episodes", ({ data }) => !data.draft))
 const latest = published[0];
 const recent = published.slice(0, 6);
 
-// "Start here" — three hand-picked episodes for first-time visitors.
-// Edit the slugs and hooks below to rotate the picks.
-const startHerePicks = [
-  { slug: "the-shindigs", hook: "Childhood friends who grew into a five-piece" },
-  { slug: "alick-mac", hook: "Songwriting as a journal, and the road to Boys’ Club" },
-  { slug: "andy-schichter", hook: "The studio side: turning a Craigslist space into Park Sound" },
+// "Start with these three": one singer-songwriter, one band, and one person from
+// the stage or studio side. Each visit shows a random pick from each pool (see the
+// script at the bottom); the first entry in each pool is what shows before the
+// script runs and for search engines. To add a new episode, add a line to its pool.
+// The newest episode is left out automatically, since it's featured at the top.
+const startHerePools = [
+  {
+    label: "Singer-songwriter",
+    picks: [
+      { slug: "alick-mac", hook: "Songwriting as a journal, and the road to Boys’ Club" },
+      { slug: "kay-brette", hook: "Stepping away from music, and finding the way back" },
+      { slug: "jody-glenham", hook: "Self-producing Still Here, and staying present" },
+      { slug: "tobacco-brown", hook: "From acting school to songwriting" },
+      { slug: "leah-abramson", hook: "The Abramson Singers return, years later" },
+      { slug: "francis-baptiste", hook: "Music, language and heritage" },
+      { slug: "king-bob", hook: "Years of unfinished ideas that became Rookie" },
+      { slug: "anna-katarina", hook: "The life that happens around the dream" },
+      { slug: "jimi", hook: "The stories behind Bar Stars & Beauty Queens" },
+    ],
+  },
+  {
+    label: "Band",
+    picks: [
+      { slug: "the-shindigs", hook: "Childhood friends who grew into a five-piece" },
+      { slug: "the-hausplants", hook: "How the band started, and Into Equilibrium" },
+      { slug: "silverware", hook: "Down for the long haul in Victoria" },
+      { slug: "chief-state", hook: "A record that almost didn’t happen" },
+      { slug: "spendo", hook: "Where the band is at, and how songs take shape" },
+      { slug: "pinebarren", hook: "How their writing changed on Arbutus" },
+      { slug: "blush", hook: "Four friends from Victoria, and a new EP" },
+      { slug: "posh-coat", hook: "Songs written for the stage" },
+      { slug: "hillsboro", hook: "Writing a record live on stage" },
+      { slug: "the-zummers", hook: "The early chapter behind Distracted" },
+      { slug: "summers-brother", hook: "How Class Clown slowly found its shape" },
+      { slug: "focus-your-audio", hook: "Writing apart, then bringing it together" },
+      { slug: "daysormay", hook: "Stripping songs back to the core" },
+      { slug: "quadra-sound", hook: "Building a world around the band" },
+      { slug: "local-charm", hook: "An old songwriting partnership, back again" },
+      { slug: "camellia-grove", hook: "The songs that wouldn’t leave him alone" },
+    ],
+  },
+  {
+    label: "Stage & studio",
+    picks: [
+      { slug: "andy-schichter", hook: "Turning a Craigslist space into Park Sound", role: "Studio" },
+      { slug: "kaj-falch-nielsen", hook: "Blue Light Studio and an East Van creative hub", role: "Studio" },
+      { slug: "jordan-stanley", hook: "From campfire songs to rock-and-roll theatre", role: "Performer" },
+    ],
+  },
 ];
-const startHere = startHerePicks
-  .map((pick) => {
-    const ep = published.find((e) => e.slug === pick.slug);
-    return ep ? { ep, hook: pick.hook } : null;
-  })
-  .filter(Boolean) as { ep: (typeof published)[number]; hook: string }[];
+const startHere = startHerePools
+  .map((pool) => ({
+    label: pool.label,
+    items: pool.picks
+      .map((pick) => {
+        const ep = published.find((e) => e.slug === pick.slug);
+        if (!ep || ep.slug === latest?.slug) return null;
+        const epNum = String(ep.data.episode_number).padStart(2, "0");
+        const dur = durationLabel(ep.data.duration);
+        return {
+          href: `/episodes/${ep.slug}/`,
+          artist: ep.data.artist,
+          hook: pick.hook,
+          label: pick.role || pool.label,
+          meta: `Ep. ${ep.data.episode_number}${dur ? ` · ${dur}` : ""}`,
+          jpg: `/images/episodes/ep-${epNum}-cover.jpg`,
+          webp: `/images/episodes/ep-${epNum}-cover.webp`,
+        };
+      })
+      .filter(Boolean) as { href: string; artist: string; hook: string; label: string; meta: string; jpg: string; webp: string }[],
+  }))
+  .filter((pool) => pool.items.length > 0);
 
 // "Feeling lucky?" random-episode pick. We exclude the latest episode
 // so it doesn't double up with the hero above. Initial pick is random
@@ -297,38 +356,35 @@ const podcastJsonLd = {
       <div class="container">
         <div class="pick-kicker">New here?</div>
         <h2 style="margin-top: 0.25rem;">Start with these three.</h2>
-        <p class="prose text-muted" style="margin-top: 0.5rem;">Three conversations that show what the show is about — a band, a songwriter, and the studio side.</p>
-        <div class="episode-grid" style="margin-top: 1.5rem;">
-          {startHere.map(({ ep, hook }) => {
-            const epNum = String(ep.data.episode_number).padStart(2, "0");
+        <p class="prose text-muted" style="margin-top: 0.5rem;">A singer-songwriter, a band, and someone from the stage or studio side. A new mix every visit.</p>
+        <div class="episode-grid" style="margin-top: 1.5rem;" id="startHere">
+          {startHere.map((pool, i) => {
+            const it = pool.items[0];
             return (
-              <a class="episode-card" href={`/episodes/${ep.slug}/`}>
+              <a class="episode-card" href={it.href} data-start-slot={i}>
                 <div class="episode-card-thumb-wrap">
                   <picture>
-                    <source
-                      type="image/webp"
-                      srcset={`/images/episodes/ep-${epNum}-cover.webp`}
-                    />
+                    <source type="image/webp" srcset={it.webp} />
                     <img
                       class="episode-card-thumb"
-                      src={`/images/episodes/ep-${epNum}-cover.jpg`}
-                      alt={`${ep.data.artist} episode cover`}
+                      src={it.jpg}
+                      alt={`${it.artist} episode cover`}
                       width="400"
                       height="400"
                       loading="lazy"
-                      onerror="this.closest('.episode-card-thumb-wrap').style.display='none'"
                     />
                   </picture>
                 </div>
                 <div class="episode-card-body">
-                  <div class="meta">Ep. {ep.data.episode_number}{durationLabel(ep.data.duration) ? ` · ${durationLabel(ep.data.duration)}` : ""}</div>
-                  <h3>{ep.data.artist}</h3>
-                  <p>{hook}</p>
+                  <div class="meta"><span data-f="label">{it.label}</span> · <span data-f="meta">{it.meta}</span></div>
+                  <h3 data-f="artist">{it.artist}</h3>
+                  <p data-f="hook">{it.hook}</p>
                 </div>
               </a>
             );
           })}
         </div>
+        <script type="application/json" id="startHereData" set:html={JSON.stringify(startHere.map((p) => p.items)).replace(/</g, "\\u003c")} />
       </div>
     </section>
   )}
@@ -660,6 +716,30 @@ document.querySelectorAll<HTMLElement>("[data-random-ep]").forEach((root) => {
       btn.disabled = false;
       btn.textContent = "Subscribe";
     }
+  });
+})();
+</script>
+
+<script is:inline>
+// "Start with these three": swap each box for a random pick from its pool on every visit.
+(function () {
+  var dataEl = document.getElementById("startHereData");
+  if (!dataEl) return;
+  var pools;
+  try { pools = JSON.parse(dataEl.textContent || "[]"); } catch (_) { return; }
+  document.querySelectorAll("[data-start-slot]").forEach(function (card) {
+    var pool = pools[+card.getAttribute("data-start-slot")];
+    if (!pool || pool.length < 2) return;
+    var it = pool[Math.floor(Math.random() * pool.length)];
+    card.href = it.href;
+    var img = card.querySelector("img");
+    var src = card.querySelector("source");
+    if (src) src.srcset = it.webp;
+    if (img) { img.src = it.jpg; img.alt = it.artist + " episode cover"; }
+    ["label", "meta", "artist", "hook"].forEach(function (f) {
+      var el = card.querySelector('[data-f="' + f + '"]');
+      if (el) el.textContent = it[f];
+    });
   });
 })();
 </script>

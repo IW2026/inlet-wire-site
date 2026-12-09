@@ -70,6 +70,7 @@ if (ctaSlides.length > 0) {
       <p class="episode-gallery-intro">A few moments from the conversation with {artist}.</p>
     </div>
 
+    <div class="gallery-stage">
     <div class="gallery-grid" id="galleryGrid" tabindex="0" role="region" aria-roledescription="carousel" aria-label={`Slides from the ${artist} episode`}>
       {webImages.map((img) => {
         // Build the WebP srcset path by swapping the extension.
@@ -93,16 +94,24 @@ if (ctaSlides.length > 0) {
         );
       })}
     </div>
+    {webImages.length > 1 && (
+      <>
+        <button type="button" class="gallery-arrow gallery-arrow-prev" id="galleryPrev" aria-label="Previous slide">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </button>
+        <button type="button" class="gallery-arrow gallery-arrow-next" id="galleryNext" aria-label="Next slide">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </button>
+      </>
+    )}
+    </div>
 
     {webImages.length > 1 && (
       <div class="gallery-controls" id="galleryControls">
-        <button type="button" class="gallery-arrow" id="galleryPrev" aria-label="Previous slide">
-          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
-        </button>
         <p class="gallery-count" id="galleryCount" aria-live="polite">1 / {webImages.length}</p>
-        <button type="button" class="gallery-arrow" id="galleryNext" aria-label="Next slide">
-          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
-        </button>
+        <p class="gallery-swipe" aria-hidden="true">Swipe
+          <svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </p>
       </div>
     )}
 
@@ -150,6 +159,25 @@ window._iwGalleryCheck = function () {
   grid.addEventListener("scroll", () => requestAnimationFrame(update), { passive: true });
   window.addEventListener("resize", update);
   update();
+
+  // A small nudge the first time the carousel scrolls into view, so it reads as swipeable.
+  // Skipped for people who ask for reduced motion, or once they've already scrolled it.
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      if (!entries.some(e => e.isIntersecting)) return;
+      io.disconnect();
+      if (grid.scrollLeft > 2) return;
+      setTimeout(() => {
+        grid.style.scrollSnapType = "none";   // let it move off a snap point for the nudge
+        grid.scrollTo({ left: Math.min(80, step() * 0.25), behavior: "smooth" });
+        setTimeout(() => {
+          grid.scrollTo({ left: 0, behavior: "smooth" });
+          setTimeout(() => { grid.style.scrollSnapType = ""; }, 600);
+        }, 650);
+      }, 500);
+    }, { threshold: 0.6 });
+    io.observe(grid);
+  }
 })();
 </script>
 
@@ -223,33 +251,58 @@ window._iwGalleryCheck = function () {
 /* Desktop (≥ 640px): two slides in view, still swiping in posting order */
 @media (min-width: 640px) {
   .gallery-item {
-    flex: 0 0 calc((100% - 0.75rem) / 2);
+    flex: 0 0 calc((100% - 1.5rem) / 2.35);   /* two slides plus a clear peek of the third */
     max-width: none;
   }
 }
 
 .gallery-controls {
-  display: none;
+  display: flex;
   align-items: center;
   justify-content: center;
   gap: 1rem;
   margin-top: 1rem;
 }
-@media (min-width: 640px) { .gallery-controls { display: flex; } }
+.gallery-swipe {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+@media (min-width: 640px) {
+  .gallery-arrow { display: grid; }
+  .gallery-swipe { display: none; }
+}
+.gallery-stage { position: relative; }
 .gallery-arrow {
-  width: 44px;
-  height: 44px;
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: 56px;
+  height: 56px;
+  margin-top: -28px;
   display: grid;
   place-items: center;
-  border: 1px solid var(--rule);
+  border: 0;
   border-radius: 50%;
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
   cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.2s ease;
 }
-.gallery-arrow:hover:not(:disabled) { border-color: var(--ink); }
-.gallery-arrow:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
-.gallery-arrow:disabled { opacity: 0.3; cursor: default; }
+.gallery-arrow svg { width: 26px; height: 26px; }
+.gallery-arrow-prev { left: -16px; }
+.gallery-arrow-next { right: -16px; }
+.gallery-arrow:hover:not(:disabled) { transform: scale(1.08); }
+.gallery-arrow:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.gallery-arrow:disabled { opacity: 0; pointer-events: none; }
+@media (max-width: 639px) { .gallery-arrow { display: none; } }
 .gallery-count {
   min-width: 5.5em;
   text-align: center;

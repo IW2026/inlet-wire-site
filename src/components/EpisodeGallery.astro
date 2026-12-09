@@ -20,14 +20,17 @@
  *   the entire section is not rendered.
  * - Place WebP versions alongside the JPGs for best performance.
  *   Naming: ep-NN-gallery-1.webp beside ep-NN-gallery-1.jpg
- * - Images are lazy-loaded.
+ * - Images are lazy-loaded (nothing downloads until the reader scrolls near).
+ * - alt text should carry the slide's full text, since the words are in the image.
  * - If an image file is missing at runtime, its tile is hidden via onerror.
  *   If all tiles 404, the whole section hides itself.
  *
  * Layout
  * ------
- * Mobile  (< 640 px): horizontal swipe carousel (CSS scroll-snap, no JS needed)
- * Desktop (≥ 640 px): 3-column responsive grid
+ * A swipe carousel at every width, so slides keep their posting order.
+ * Mobile  (< 640 px): one slide at a time, the next one peeking in.
+ * Desktop (≥ 640 px): two slides at a time, with previous/next arrows
+ *                     and a "1 / 6" counter. Arrow keys work when focused.
  */
 
 interface GalleryImage {
@@ -67,7 +70,7 @@ if (ctaSlides.length > 0) {
       <p class="episode-gallery-intro">A few moments from the conversation with {artist}.</p>
     </div>
 
-    <div class="gallery-grid" id="galleryGrid">
+    <div class="gallery-grid" id="galleryGrid" tabindex="0" role="region" aria-roledescription="carousel" aria-label={`Slides from the ${artist} episode`}>
       {webImages.map((img) => {
         // Build the WebP srcset path by swapping the extension.
         const webpSrc = img.src.replace(/\.(jpg|jpeg|png)$/i, ".webp");
@@ -79,6 +82,10 @@ if (ctaSlides.length > 0) {
                 src={img.src}
                 alt={img.alt}
                 class="gallery-img"
+                width="1080"
+                height="1350"
+                loading="lazy"
+                decoding="async"
                 onerror="this.closest('[data-gallery-item]').hidden=true; window._iwGalleryCheck && window._iwGalleryCheck();"
               />
             </picture>
@@ -86,6 +93,18 @@ if (ctaSlides.length > 0) {
         );
       })}
     </div>
+
+    {webImages.length > 1 && (
+      <div class="gallery-controls" id="galleryControls">
+        <button type="button" class="gallery-arrow" id="galleryPrev" aria-label="Previous slide">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </button>
+        <p class="gallery-count" id="galleryCount" aria-live="polite">1 / {webImages.length}</p>
+        <button type="button" class="gallery-arrow" id="galleryNext" aria-label="Next slide">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        </button>
+      </div>
+    )}
 
   </div>
 </section>
@@ -103,14 +122,43 @@ window._iwGalleryCheck = function () {
   const allHidden = items.length > 0 && items.every(el => (el as HTMLElement).hidden);
   if (allHidden) section.hidden = true;
 };
+
+// Arrows, counter and arrow keys for the carousel.
+(() => {
+  const grid  = document.getElementById("galleryGrid");
+  const prev  = document.getElementById("galleryPrev") as HTMLButtonElement | null;
+  const next  = document.getElementById("galleryNext") as HTMLButtonElement | null;
+  const count = document.getElementById("galleryCount");
+  if (!grid || !prev || !next || !count) return;
+  const items = () => Array.from(grid.querySelectorAll<HTMLElement>("[data-gallery-item]")).filter(el => !el.hidden);
+  const step  = () => { const it = items(); return it.length > 1 ? it[1].offsetLeft - it[0].offsetLeft : grid.clientWidth; };
+  const update = () => {
+    const it = items(); if (!it.length) return;
+    const i = Math.round(grid.scrollLeft / step());
+    const perView = Math.max(1, Math.round(grid.clientWidth / step()));
+    const last = Math.min(it.length, i + perView);
+    count.textContent = perView > 1 && last > i + 1 ? `${i + 1}–${last} / ${it.length}` : `${i + 1} / ${it.length}`;
+    prev.disabled = grid.scrollLeft <= 2;
+    next.disabled = grid.scrollLeft + grid.clientWidth >= grid.scrollWidth - 2;
+  };
+  prev.addEventListener("click", () => grid.scrollBy({ left: -step(), behavior: "smooth" }));
+  next.addEventListener("click", () => grid.scrollBy({ left: step(), behavior: "smooth" }));
+  grid.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") { e.preventDefault(); next.click(); }
+    if (e.key === "ArrowLeft")  { e.preventDefault(); prev.click(); }
+  });
+  grid.addEventListener("scroll", () => requestAnimationFrame(update), { passive: true });
+  window.addEventListener("resize", update);
+  update();
+})();
 </script>
 
 <style is:global>
 /* ---------- "From the episode" gallery ---------- */
 /*
- * Mobile  (default): single-item horizontal scroll-snap carousel.
- * Desktop (≥ 640px): CSS Grid — 3 columns.
- * No JavaScript needed for the layout switch.
+ * Mobile  (default): one slide in view, the next peeking in.
+ * Desktop (≥ 640px): two slides in view, arrows + counter below.
+ * Swiping and scroll-snap work without JavaScript; the script only adds the arrows.
  */
 .episode-gallery-section {
   padding-top: 1rem;
@@ -163,25 +211,52 @@ window._iwGalleryCheck = function () {
 .gallery-img {
   display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 4 / 5;
   object-fit: cover;
   object-position: center top;
   background: var(--cream);       /* cream placeholder while loading */
 }
 
-/* Desktop (≥ 640px): switch to 3-column grid */
+.gallery-grid:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+
+/* Desktop (≥ 640px): two slides in view, still swiping in posting order */
 @media (min-width: 640px) {
-  .gallery-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0.75rem;
-    overflow: visible;
-    scroll-snap-type: none;
-    padding-bottom: 0;
-  }
   .gallery-item {
-    flex: none;
+    flex: 0 0 calc((100% - 0.75rem) / 2);
     max-width: none;
   }
 }
+
+.gallery-controls {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+@media (min-width: 640px) { .gallery-controls { display: flex; } }
+.gallery-arrow {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+}
+.gallery-arrow:hover:not(:disabled) { border-color: var(--ink); }
+.gallery-arrow:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.gallery-arrow:disabled { opacity: 0.3; cursor: default; }
+.gallery-count {
+  min-width: 5.5em;
+  text-align: center;
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-reduced-motion: reduce) { .gallery-grid { scroll-behavior: auto; } }
 </style>

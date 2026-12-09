@@ -3,6 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCollection, type CollectionEntry } from "astro:content";
 import FollowCTA from "../../components/FollowCTA.astro";
 import MusicVideos from "../../components/MusicVideos.astro";
+import EpisodeGallery from "../../components/EpisodeGallery.astro";
 import NewsletterSignup from "../../components/NewsletterSignup.astro";
 import { regionForCity, genresForTags, durationLabel, isoDuration } from "../../lib/taxonomy";
 import { existsSync } from "node:fs";
@@ -408,6 +409,11 @@ const breadcrumbJsonLd = {
         <Content />
       </div>
     </section>
+
+    <!-- From the episode: the episode's Instagram carousel (gallery frontmatter) -->
+    {ep.data.gallery && ep.data.gallery.length > 0 && (
+      <EpisodeGallery images={ep.data.gallery} artist={ep.data.artist} />
+    )}
 
     <!-- Music videos -->
     {ep.data.music_videos && ep.data.music_videos.length > 0 && (

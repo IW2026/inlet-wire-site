@@ -13,7 +13,7 @@ Inlet Wire is an independent interview podcast and local media brand about BC (B
 ## Golden rules
 
 1. **`main` is production.** Never push to `main` directly. Work on a branch, open a pull request, let CI and the Netlify preview run, and wait for Eric's approval before merging. Never force-push `main`.
-2. **Ask before you commit or push** if you are working interactively with Eric. Summarise the change and ask first.
+2. **Know what needs approval.** See "Approvals" below: routine, reversible maintenance can ship after CI and preview; design, editorial publication, destructive, security-sensitive and paid changes need Eric first.
 3. **No secrets in the repo.** The repo is public. Secrets go in `.env` (git-ignored; names listed in `.env.example`) or in Netlify/GitHub encrypted settings. Run `npm run check:secrets` before committing. If a secret was ever pushed, deleting it is not enough: it must be rotated.
 4. **Do not change the visual identity.** Monochrome palette, Montserrat 900 + Inter, the logo as drawn. See `docs/brand.md`. Restyling needs Eric's explicit go-ahead.
 5. **Do not rewrite editorial copy** (episode articles, titles, about text, transcripts) unless asked. When asked, follow `docs/voice.md`. Never invent facts about an artist.
@@ -76,6 +76,10 @@ public/              static files: images/episodes, images/og, icons, _redirects
 | `docs/guides/README.md` | Discover guides: workflow, rules, briefs. Template: `docs/templates/guide.md` |
 | `docs/decisions.md` | Why things are the way they are; locked vs open decisions |
 | `docs/roadmap.md` | Planned work and its order |
+
+## Approvals
+
+Routine, reversible maintenance (fixes, content updates Eric asked for, docs, dependency patches, checks) can go from branch to merge once CI and the preview pass. Always ask Eric first for: significant design changes, publishing editorial content (episode articles, Discover guides), destructive operations, security-sensitive changes, and anything that costs money.
 
 ## Content model in one minute
 

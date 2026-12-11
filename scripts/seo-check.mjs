@@ -162,6 +162,14 @@ for (const f of smFiles) {
   }
 }
 
+// deployment artifact hygiene: nothing data- or source-like in the published site
+{
+  const bad = [];
+  const walk = (d) => { for (const e of readdirSync(d, { withFileTypes: true })) { const p = join(d, e.name); if (e.isDirectory()) walk(p); else if (/\.(csv|tsv|xlsx|xls|gs|py|env|sh|sql|zip)$|subscriber/i.test(e.name)) bad.push(p.replace(DIST + "/", "")); } };
+  walk(DIST);
+  for (const f of bad) errors.push(`dist/${f}: data or source file would be published`);
+}
+
 // structured-data references
 for (const [id, page] of idRefs) if (!idDefs.has(id)) errors.push(`${page}: JSON-LD references ${id}, which no page defines`);
 for (const [id, types] of idDefs) if (types.size > 1) errors.push(`JSON-LD id ${id} is defined with different types: ${[...types].join(", ")}`);

@@ -108,4 +108,34 @@ const transcripts = defineCollection({
   }),
 });
 
-export const collections = { episodes, transcripts };
+// Discover guides (/discover/<slug>/). Editorial pages written or approved by
+// Eric. A guide is only built when BOTH draft is false AND editor_approved is
+// true, so an unfinished or AI-assembled draft can never go live by accident.
+// Template and rules: docs/templates/guide.md.
+const guides = defineCollection({
+  type: "content",
+  schema: z.object({
+    title: z.string(),
+    // One or two sentences under the title, and the default meta description.
+    dek: z.string(),
+    seo_title: z.string().optional(),
+    seo_description: z.string().optional(),
+    publish_date: z.date(),
+    updated_date: z.date().optional(),
+    author: z.string().default("Eric Chan"),
+    // Episode slugs the guide draws on. Shown as cards and linked in schema.
+    featured_episodes: z.array(z.string()).default([]),
+    // Optional Spotify playlist to embed (Sound of BC by default if omitted).
+    playlist_id: z.string().optional(),
+    // External sources cited in the guide (other podcasts, outlets, venues).
+    sources: z.array(z.object({ title: z.string(), url: z.string().url() })).default([]),
+    // Optional share image (1200x630) under /public.
+    og_image: z.string().optional(),
+    // Order on the /discover/ hub (lower first).
+    order: z.number().default(100),
+    editor_approved: z.boolean().default(false),
+    draft: z.boolean().default(true),
+  }),
+});
+
+export const collections = { episodes, transcripts, guides };

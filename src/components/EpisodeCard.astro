@@ -1,0 +1,44 @@
+---
+// Episode card, same markup and styles as the /episodes/ archive grid.
+// Used by Discover guides. Wrap cards in <div class="episode-grid">.
+import type { CollectionEntry } from "astro:content";
+import { durationLabel } from "../lib/taxonomy";
+
+interface Props {
+  ep: CollectionEntry<"episodes">;
+}
+const { ep } = Astro.props;
+const epNum = String(ep.data.episode_number).padStart(2, "0");
+const place = [ep.data.city, ep.data.region].filter(Boolean).join(", ");
+---
+<a class="episode-card" href={`/episodes/${ep.slug}/`}>
+  <div class="episode-card-thumb-wrap">
+    <picture>
+      <source type="image/webp" srcset={`/images/episodes/ep-${epNum}-cover.webp`} />
+      <img
+        class="episode-card-thumb"
+        src={`/images/episodes/ep-${epNum}-cover.jpg`}
+        alt={`${ep.data.artist} episode cover`}
+        width="400"
+        height="400"
+        loading="lazy"
+      />
+    </picture>
+  </div>
+  <div class="episode-card-body">
+    <div class="meta">Ep. {ep.data.episode_number} · {ep.data.publish_date.toLocaleDateString("en-CA", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" })}{durationLabel(ep.data.duration) ? ` · ${durationLabel(ep.data.duration)}` : ""}</div>
+    <h3>{ep.data.artist}</h3>
+    {place && <div class="episode-card-location">{place}</div>}
+    <p>{ep.data.description}</p>
+  </div>
+</a>
+
+<style>
+  .episode-card-location {
+    font-size: 0.72rem;
+    opacity: 0.6;
+    margin: 0.1rem 0 0.3rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+</style>

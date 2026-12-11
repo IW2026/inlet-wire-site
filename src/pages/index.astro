@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
 import { durationLabel } from "../lib/taxonomy";
+import { TAGLINE, LONG_DESCRIPTION, HOME_TITLE, HOME_DESCRIPTION, SITE_URL, PROFILES, IDS, ADDRESS, CONTACT_EMAIL, SAME_AS } from "../lib/identity";
 
 const published = (await getCollection("episodes", ({ data }) => !data.draft))
   .sort((a, b) => b.data.episode_number - a.data.episode_number);
@@ -125,107 +126,74 @@ const heroCovers = published.map((ep) => {
   };
 });
 
-// Aggregate all unique genre/topic tags across every published episode.
-// This auto-updates at build time — adding tags to a new episode
-// frontmatter is all you need to expand the sitewide keyword footprint.
-const allEpisodeTags = Array.from(
-  new Set(published.flatMap((ep) => ep.data.tags ?? []))
-).sort();
-
-// Three keyed schema entities stitched into one brand graph via @id
-// cross-references. Lets Google/Bing/ChatGPT resolve every mention of
-// "Inlet Wire" to a single identity, unlocks the WebSite sitelinks
-// search box, and scopes the podcast under its producing organization.
+// One connected graph: the Organization produces the PodcastSeries, the host
+// (Person) hosts it, and every episode page points back to these same @ids.
+// Descriptions come from src/lib/identity.ts so every surface says the same
+// thing. No keyword lists: search engines ignore schema "keywords" and they
+// read as stuffing.
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  "@id": "https://inletwire.com/#organization",
+  "@id": IDS.organization,
   name: "Inlet Wire",
-  url: "https://inletwire.com/",
+  alternateName: "Inlet Wire Podcast",
+  url: SITE_URL,
   logo: "https://inletwire.com/logo.png",
-  description:
-    "Independent podcast and media brand covering artists in British Columbia. Hosted by Eric Chan.",
-  keywords: [
-    "Canadian music podcast",
-    "BC music podcast",
-    "British Columbia music podcast",
-    "Vancouver music podcast",
-    "BC artist interviews",
-    "Canadian indie music podcast",
-    "independent music podcast Canada",
-    "BC indie music",
-    "Inlet Wire",
-    "Eric Chan podcast",
-    ...allEpisodeTags,
-  ],
-  founder: { "@type": "Person", name: "Eric Chan" },
-  sameAs: [
-    "https://open.spotify.com/show/2BTlbhjjXBsV6MECUSUWwY",
-    "https://podcasts.apple.com/podcast/id1876137985",
-    "https://www.instagram.com/inletwire",
-    "https://www.youtube.com/@inletwire",
-    "https://www.tiktok.com/@inletwire",
-    "https://www.facebook.com/inletwire",
-  ],
+  slogan: TAGLINE,
+  description: LONG_DESCRIPTION,
+  foundingDate: "2026-02",
+  address: ADDRESS,
+  areaServed: { "@type": "AdministrativeArea", name: "British Columbia, Canada" },
+  founder: { "@id": IDS.host },
+  email: CONTACT_EMAIL,
+  sameAs: SAME_AS,
+};
+
+const hostJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": IDS.host,
+  name: "Eric Chan",
+  url: "https://inletwire.com/about/",
+  jobTitle: "Host and producer, Inlet Wire",
+  worksFor: { "@id": IDS.organization },
+  homeLocation: { "@type": "Place", name: "Metro Vancouver, British Columbia, Canada" },
 };
 
 const websiteJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  "@id": "https://inletwire.com/#website",
+  "@id": IDS.website,
   name: "Inlet Wire",
-  url: "https://inletwire.com/",
+  url: SITE_URL,
   inLanguage: "en-CA",
-  publisher: { "@id": "https://inletwire.com/#organization" },
-  // SearchAction enables the Google Sitelinks Searchbox for "Inlet Wire" branded queries.
-  potentialAction: {
-    "@type": "SearchAction",
-    target: {
-      "@type": "EntryPoint",
-      urlTemplate: "https://inletwire.com/episodes/?q={search_term_string}",
-    },
-    "query-input": "required name=search_term_string",
-  },
+  publisher: { "@id": IDS.organization },
 };
 
 const podcastJsonLd = {
   "@context": "https://schema.org",
   "@type": "PodcastSeries",
-  "@id": "https://inletwire.com/#podcast",
+  "@id": IDS.podcast,
   name: "Inlet Wire",
-  description:
-    "Inlet Wire is a Canadian music podcast hosted by Eric Chan — weekly short-form interviews with independent artists from British Columbia. Your direct line to the artists shaping the sound of Canadian music.",
-  keywords: [
-    "Canadian music podcast",
-    "BC music podcast",
-    "British Columbia music podcast",
-    "Vancouver music podcast",
-    "BC artist interviews",
-    "Canadian indie music podcast",
-    "independent music podcast Canada",
-    "music interview podcast Vancouver",
-    "BC indie music podcast",
-    ...allEpisodeTags,
-  ],
-  url: "https://inletwire.com/",
+  description: LONG_DESCRIPTION,
+  url: SITE_URL,
   image: "https://inletwire.com/og-default.png",
   inLanguage: "en-CA",
-  webFeed: "https://anchor.fm/s/10edfd0cc/podcast/rss",
-  author: { "@type": "Person", name: "Eric Chan" },
-  publisher: { "@id": "https://inletwire.com/#organization" },
-  sameAs: [
-    "https://open.spotify.com/show/2BTlbhjjXBsV6MECUSUWwY",
-    "https://podcasts.apple.com/podcast/id1876137985",
-  ],
-  // ListenAction tells Google/AI/voice assistants how to play the show —
-  // enables "play Inlet Wire" in search results and smart speakers.
+  genre: ["Music", "Music Interviews"],
+  webFeed: PROFILES.rss,
+  locationCreated: { "@type": "Place", name: "Metro Vancouver, British Columbia, Canada", address: ADDRESS },
+  author: { "@id": IDS.host },
+  creator: { "@id": IDS.host },
+  publisher: { "@id": IDS.organization },
+  sameAs: [PROFILES.spotify, PROFILES.apple, PROFILES.iheart, PROFILES.amazon, PROFILES.youtube],
+  // ListenAction tells Google/AI/voice assistants how to play the show.
   potentialAction: [
     {
       "@type": "ListenAction",
       target: [
         {
           "@type": "EntryPoint",
-          urlTemplate: "https://open.spotify.com/show/2BTlbhjjXBsV6MECUSUWwY",
+          urlTemplate: PROFILES.spotify,
           actionPlatform: [
             "https://schema.org/DesktopWebPlatform",
             "https://schema.org/MobileWebPlatform",
@@ -233,7 +201,7 @@ const podcastJsonLd = {
         },
         {
           "@type": "EntryPoint",
-          urlTemplate: "https://podcasts.apple.com/podcast/id1876137985",
+          urlTemplate: PROFILES.apple,
           actionPlatform: [
             "https://schema.org/IOSPlatform",
             "https://schema.org/DesktopWebPlatform",
@@ -241,7 +209,7 @@ const podcastJsonLd = {
         },
         {
           "@type": "EntryPoint",
-          urlTemplate: "https://anchor.fm/s/10edfd0cc/podcast/rss",
+          urlTemplate: PROFILES.rss,
           actionPlatform: "https://schema.org/DesktopWebPlatform",
         },
       ],
@@ -257,8 +225,10 @@ const podcastJsonLd = {
 ---
 <BaseLayout
   title="Inlet Wire"
+  documentTitle={HOME_TITLE}
+  description={HOME_DESCRIPTION}
   path="/"
-  jsonLd={[organizationJsonLd, websiteJsonLd, podcastJsonLd]}
+  jsonLd={[organizationJsonLd, hostJsonLd, websiteJsonLd, podcastJsonLd]}
   preloadImage={latest ? `/images/episodes/ep-${String(latest.data.episode_number).padStart(2, "0")}-cover.jpg` : undefined}
   preloadImageWebp={latest ? `/images/episodes/ep-${String(latest.data.episode_number).padStart(2, "0")}-cover.webp` : undefined}
 >

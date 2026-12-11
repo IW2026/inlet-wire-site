@@ -15,7 +15,8 @@
     "search-report": "node scripts/search-report.mjs",
     "check:episodes": "node scripts/check-episodes.mjs",
     "check:secrets": "node scripts/check-secrets.mjs",
-    "check": "npm run check:secrets && npm run check:episodes && npm run seo:check"
+    "check": "npm run check:secrets && npm run check:episodes && npm run check:guides && npm run seo:check",
+    "check:guides": "node scripts/check-guides.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^4.0.0",

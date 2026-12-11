@@ -26,6 +26,8 @@ jobs:
         run: npm run check:secrets
       - name: Episode check
         run: npm run check:episodes
+      - name: Guide check
+        run: npm run check:guides
       - name: Build
         run: npm run build
       - name: SEO check

@@ -29,7 +29,8 @@ npm run build             production build into dist/
 npm run seo:check         after build: titles, canonicals, JSON-LD, links, alt text
 npm run check:episodes    validate every episode's files and fields
 npm run check:secrets     scan tracked files for token-shaped strings
-npm run check             all three checks (build first)
+npm run check:guides      validate Discover guides (src/content/guides)
+npm run check             all checks (build first)
 npm run prep -- <slug>    AI-assisted SEO draft for an episode (writes to drafts/, never to src/)
 npm run promo -- <slug>   promo kit for an episode (drafts/<slug>/promo/)
 npm run search-report -- <folder>   Search Console CSV export to a to-do list
@@ -69,7 +70,10 @@ public/              static files: images/episodes, images/og, icons, _redirects
 | `docs/spotify.md` | Spotify episode sync or the Sound of BC playlist |
 | `docs/analytics.md` | GA4, Search Console, IndexNow, measuring anything |
 | `docs/newsletter.md` | Newsletter forms (operated separately, read before touching) |
-| `docs/SEO.md` | Search, structured data, the Oct 2026 SEO work and routines |
+| `docs/SEO.md` | Search, structured data, the Oct 2026 SEO work, national discoverability (section 10) and routines |
+| `src/lib/identity.ts` | Anything that describes the show: descriptions, facts, official links, verified listings. Edit here, not page by page |
+| `docs/mentions.md` | Verified third-party listings (log) |
+| `docs/guides/README.md` | Discover guides: workflow, rules, briefs. Template: `docs/templates/guide.md` |
 | `docs/decisions.md` | Why things are the way they are; locked vs open decisions |
 | `docs/roadmap.md` | Planned work and its order |
 

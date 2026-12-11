@@ -1,5 +1,8 @@
 ---
+import { publishedGuides } from "../lib/guides";
 const year = new Date().getFullYear();
+// The Discover link appears only once a guide is published.
+const hasGuides = (await publishedGuides()).length > 0;
 ---
 <footer class="site-footer">
   <div class="container">
@@ -32,6 +35,7 @@ const year = new Date().getFullYear();
       </div>
       <div>
         <p><a class="link" href="mailto:contact@inletwire.com">contact@inletwire.com</a></p>
+        {hasGuides && <p style="margin-top: 0.5rem;"><a href="/discover/">Discover</a></p>}
         <p style="margin-top: 0.5rem;"><a href="/submit/">Submit Your Music</a></p>
         <p style="margin-top: 0.5rem;"><a href="/media-kit/">Media Kit</a></p>
         <p style="margin-top: 0.5rem;"><a href="/disclaimer/">Disclaimer</a></p>

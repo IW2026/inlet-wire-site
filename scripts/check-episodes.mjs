@@ -93,6 +93,12 @@ for (const file of files) {
     if (typeof v === "string" && /^https?:/.test(v) && /[?&](si|utm_[a-z]+|igsh|fbclid)=/.test(v)) E(`${k} has a tracking parameter`);
   }
 
+  // Search and AI discoverability: what the page needs to be understood
+  if (!d.city) W("no city (helps local and BC searches and the archive's region filter)");
+  if (!d.seo_description) W("no seo_description (run npm run prep -- <slug> to draft one)");
+  if (!Object.keys(d).some((k) => /^artist_(website|instagram|spotify|bandcamp|youtube|apple_music)$/.test(k) && d[k]))
+    W("no artist links (they feed the 'Find [artist] on' row and the artist's sameAs in structured data)");
+
   // SEO + copy hygiene
   if (!d.tags || d.tags.length < 3) W("fewer than 3 tags (tags drive filters and related episodes)");
   if (d.seo_title && /\|\s*Inlet Wire/i.test(d.seo_title)) E('seo_title must not include "| Inlet Wire" (the layout adds it)');

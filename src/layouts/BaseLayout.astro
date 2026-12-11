@@ -3,9 +3,12 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import ListenTracking from "../components/ListenTracking.astro";
 import "../styles/global.css";
+import { SHORT_DESCRIPTION } from "../lib/identity";
 
 export interface Props {
   title: string;
+  /** Use this exact <title> instead of "<title> | Inlet Wire" (homepage). */
+  documentTitle?: string;
   description?: string;
   path?: string;
   ogImage?: string;
@@ -38,7 +41,8 @@ export interface Props {
 
 const {
   title,
-  description = "Inlet Wire is a Canadian music podcast hosted by Eric Chan, your direct line to BC artists. Conversations with the independent artists shaping BC's sound.",
+  documentTitle,
+  description = SHORT_DESCRIPTION,
   path = "/",
   // 1200x630 crop of the square og-default.png (that one stays as podcast art).
   ogImage = "/og-default.jpg",
@@ -56,7 +60,7 @@ const {
 } = Astro.props;
 
 const siteTitle = "Inlet Wire";
-const fullTitle = title === siteTitle ? title : `${title} | ${siteTitle}`;
+const fullTitle = documentTitle ?? (title === siteTitle ? title : `${title} | ${siteTitle}`);
 const canonical = Astro.site ? new URL(path, Astro.site).toString() : path;
 const absoluteOg = Astro.site ? new URL(ogImage, Astro.site).toString() : ogImage;
 const resolvedOgAlt = ogImageAlt ?? fullTitle;
@@ -178,18 +182,24 @@ const ogImageMime =
       <script type="application/ld+json" set:html={JSON.stringify(data)} />
     ))}
 
-    <!-- Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-MYS9YKGZ3B"></script>
+    <!-- Google Analytics: production domain only. Netlify previews, branch
+         deploys and local dev never load the tag, so they can't skew stats. -->
     <script is:inline>
       // is:inline keeps gtag a global. Without it Astro bundles this as a
       // module, renames gtag, and ListenTracking's events never send.
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      // A missing image URL is answered with the 404 page. Don't count that
-      // as a page view at /images/....jpg.
-      if (!/\.(jpe?g|png|webp|gif|svg|avif|ico)$/i.test(location.pathname)) {
-        gtag('config', 'G-MYS9YKGZ3B');
+      if (location.hostname === "inletwire.com") {
+        var s = document.createElement("script");
+        s.async = true;
+        s.src = "https://www.googletagmanager.com/gtag/js?id=G-MYS9YKGZ3B";
+        document.head.appendChild(s);
+        gtag('js', new Date());
+        // A missing image URL is answered with the 404 page. Don't count that
+        // as a page view at /images/....jpg.
+        if (!/\.(jpe?g|png|webp|gif|svg|avif|ico)$/i.test(location.pathname)) {
+          gtag('config', 'G-MYS9YKGZ3B');
+        }
       }
     </script>
   </head>

@@ -31,6 +31,24 @@ const walk = (d) =>
 
 const files = walk(DIST);
 const pages = files.filter((f) => f.endsWith(".html"));
+// Structured-data identity check: every {"@id": X} reference must point at a
+// node that is defined (has more than just @id/@type/name) somewhere on the
+// site, and a defined @id must always carry the same @type.
+const idDefs = new Map(); // id -> Set(types)
+const idRefs = new Map(); // id -> first page that referenced it
+function walkIds(v, page) {
+  if (Array.isArray(v)) return v.forEach((x) => walkIds(x, page));
+  if (!v || typeof v !== "object") return;
+  const id = v["@id"];
+  if (id) {
+    const keys = Object.keys(v).filter((k) => !["@id", "@type", "@context", "name"].includes(k));
+    if (keys.length) {
+      if (!idDefs.has(id)) idDefs.set(id, new Set());
+      if (v["@type"]) idDefs.get(id).add(v["@type"]);
+    } else if (!idRefs.has(id)) idRefs.set(id, page);
+  }
+  for (const [k, x] of Object.entries(v)) if (k !== "@id") walkIds(x, page);
+}
 const errors = [];
 const warns = [];
 const titles = new Map();
@@ -95,6 +113,7 @@ for (const file of pages) {
   for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
     try {
       const data = JSON.parse(m[1]);
+      walkIds(data, url);
       for (const node of [].concat(data)) {
         const t = node["@type"];
         schemaTypes.set(t, (schemaTypes.get(t) || 0) + 1);
@@ -143,12 +162,19 @@ for (const f of smFiles) {
   }
 }
 
+// structured-data references
+for (const [id, page] of idRefs) if (!idDefs.has(id)) errors.push(`${page}: JSON-LD references ${id}, which no page defines`);
+for (const [id, types] of idDefs) if (types.size > 1) errors.push(`JSON-LD id ${id} is defined with different types: ${[...types].join(", ")}`);
+const core = ["https://inletwire.com/#organization", "https://inletwire.com/#podcast", "https://inletwire.com/#eric-chan", "https://inletwire.com/#website"];
+for (const id of core) if (!idDefs.has(id)) errors.push(`core identity ${id} is not defined anywhere`);
+
 // robots
 const robots = existsSync(join(DIST, "robots.txt")) ? readFileSync(join(DIST, "robots.txt"), "utf8") : "";
 if (!/Sitemap:\s*https:\/\/inletwire\.com\/sitemap-index\.xml/.test(robots)) errors.push("robots.txt is missing the Sitemap line");
 
 console.log(`Checked ${pages.length} pages, ${smCount} sitemap URLs.`);
 console.log(`Structured data: ${[...schemaTypes].map(([t, n]) => `${t} x${n}`).join(", ")}`);
+console.log(`Linked identities: ${idDefs.size} defined @ids, ${idRefs.size} referenced, ${[...idRefs.keys()].filter((id) => !idDefs.has(id)).length} unresolved.`);
 if (warns.length) console.log(`\n${warns.length} warning(s):\n` + warns.map((w) => "  - " + w).join("\n"));
 if (errors.length) console.log(`\n${errors.length} error(s):\n` + errors.map((e) => "  - " + e).join("\n"));
 else console.log("\nNo errors.");

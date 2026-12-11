@@ -1,5 +1,22 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+import { SHORT_DESCRIPTION, LONG_DESCRIPTION, FACTS, PROFILES, CONTACT_EMAIL, RECOGNITION, IDS, TAGLINE } from "../lib/identity";
+
+const published = (await getCollection("episodes", ({ data }) => !data.draft && data.episode_number < 900))
+  .sort((a, b) => b.data.episode_number - a.data.episode_number);
+const exampleEp = published[0];
+const fmtChecked = (d) => new Date(d + "T12:00:00").toLocaleDateString("en-CA", { year: "numeric", month: "long", day: "numeric" });
+
+const mediaKitPageJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://inletwire.com/media-kit/#webpage",
+  url: "https://inletwire.com/media-kit/",
+  name: "Inlet Wire media kit",
+  isPartOf: { "@id": IDS.website },
+  about: { "@id": IDS.organization },
+};
 
 const breadcrumbJsonLd = {
   "@context": "https://schema.org",
@@ -11,15 +28,15 @@ const breadcrumbJsonLd = {
 };
 ---
 <BaseLayout
-  title="Media Kit — Brand Assets & Sponsorship"
+  title="Media Kit: Press Facts, Descriptions and Links"
   path="/media-kit/"
-  description="Inlet Wire media kit. Brand statement, audience snapshot, logo pack, and sponsorship contact for BC-music-adjacent partners."
-  jsonLd={[breadcrumbJsonLd]}
+  description="Inlet Wire press facts for journalists, directories and artists: ready-to-use descriptions, host details, official links, RSS feed and contact."
+  jsonLd={[breadcrumbJsonLd, mediaKitPageJsonLd]}
 >
   <section class="hero">
     <div class="container" style="text-align: center;">
       <h1>Media kit</h1>
-      <p class="lede" style="margin-inline: auto;">Brand statement, assets, and ways to work together.</p>
+      <p class="lede" style="margin-inline: auto;">Brand statement, press facts, and ways to work together.</p>
     </div>
   </section>
 
@@ -31,6 +48,55 @@ const breadcrumbJsonLd = {
         <p>BC has a strong and active music scene. Most coverage is tied to quick promo, release-week attention, and short social clips. Inlet Wire is built for something longer lasting — a growing archive of BC artist stories that still feel meaningful after the single, the album, or the show has passed.</p>
       </div>
 
+      <div>
+        <h2>Press facts</h2>
+        <p>Free to quote. Please link to <a class="link" href="https://inletwire.com/">inletwire.com</a> when you do.</p>
+        <h3>Short description</h3>
+        <p>{SHORT_DESCRIPTION}</p>
+        <h3>Long description</h3>
+        <p>{LONG_DESCRIPTION}</p>
+        <h3>The show</h3>
+        <ul class="facts">
+          <li><strong>Name:</strong> Inlet Wire</li>
+          <li><strong>Tagline:</strong> {TAGLINE}</li>
+          <li><strong>Format:</strong> {FACTS.format}</li>
+          <li><strong>Editorial focus:</strong> {FACTS.focus}</li>
+          <li><strong>Based in:</strong> {FACTS.basedIn}</li>
+          <li><strong>Host and producer:</strong> Eric Chan (<a class="link" href="/about/">about Eric</a>)</li>
+          <li><strong>Launched:</strong> {FACTS.launched}</li>
+          <li><strong>Episodes so far:</strong> {published.length}</li>
+          <li><strong>Language:</strong> {FACTS.language}</li>
+        </ul>
+        <h3>Official links</h3>
+        <ul class="facts">
+          <li>Website: <a class="link" href="https://inletwire.com/">inletwire.com</a></li>
+          <li>Episode archive: <a class="link" href="/episodes/">inletwire.com/episodes</a></li>
+          <li>Spotify: <a class="link" href={PROFILES.spotify}>open.spotify.com/show/2BTlbhjjXBsV6MECUSUWwY</a></li>
+          <li>Apple Podcasts: <a class="link" href={PROFILES.apple}>podcasts.apple.com/podcast/id1876137985</a></li>
+          <li>RSS feed: <a class="link" href={PROFILES.rss}>{PROFILES.rss.replace("https://", "")}</a></li>
+          <li>Instagram: <a class="link" href={PROFILES.instagram}>@inletwire</a></li>
+          <li>YouTube: <a class="link" href={PROFILES.youtube}>@inletwire</a></li>
+          <li>Contact: <a class="link" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></li>
+        </ul>
+        {RECOGNITION.length > 0 && (
+          <>
+            <h3>Listings</h3>
+            <ul class="facts">
+              {RECOGNITION.map((r) => (
+                <li><a class="link" href={r.url}>{r.name}</a> (checked {fmtChecked(r.checked)})</li>
+              ))}
+            </ul>
+          </>
+        )}
+      </div>
+      <div>
+        <h2>Linking to an episode</h2>
+        <p>Every episode has its own page with the conversation, an article, platform links and, for most episodes, a full transcript. Link straight to it:</p>
+        <p><code>https://inletwire.com/episodes/artist-name/</code></p>
+        {exampleEp && (
+          <p>For example: <a class="link" href={`/episodes/${exampleEp.slug}/`}>inletwire.com/episodes/{exampleEp.slug}/</a>. Shared links show the episode's own image and title. Featured artists are welcome to add theirs to a press or links page.</p>
+        )}
+      </div>
       <div>
         <h2>Assets</h2>
         <p>Logo pack (PNG + SVG, monochrome variants) available on request. Email <a class="link" href="mailto:contact@inletwire.com?subject=Media%20Kit">contact@inletwire.com</a> with "Media Kit" in the subject.</p>

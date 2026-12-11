@@ -12,6 +12,15 @@
  *   - queries close to page one (position 4-20), where a clearer title can help
  *   - pages that show up but don't get clicked (rewrite title/description)
  *   - published episodes with no impressions at all (check indexing)
+ *   - podcast-discovery searches ("canadian music podcast", "bc indie podcast"...)
+ *   - transcript pages in search, Canada's share of impressions (Countries.csv)
+ *
+ * Optional extra files in the same folder (see docs/SEO.md, "Measuring"):
+ *   - "Top linking sites.csv" from Search Console > Links: referring domains
+ *   - any GA4 Traffic acquisition CSV export (session source): visits from AI
+ *     assistants (chatgpt.com, perplexity.ai, gemini, claude.ai, copilot)
+ *
+ * Everything here is measured data. Nothing estimates "AI visibility".
  */
 import { readFileSync, writeFileSync, existsSync, readdirSync, mkdirSync } from "node:fs";
 import { join, dirname, resolve } from "node:path";
@@ -44,6 +53,16 @@ function csv(path) {
     position: parseFloat(r[4]) || 0,
   }));
 }
+
+// Raw CSV reader for exports with other column layouts (GA4, Links).
+function csvRaw(path) {
+  const text = readFileSync(path, "utf8").replace(/^\uFEFF/, "");
+  const lines = text.split(/\r?\n/).filter((l) => l && !l.startsWith("#"));
+  const split = (l) => { const out = []; let c = "", q = false; for (let i = 0; i < l.length; i++) { const ch = l[i]; if (q) { if (ch === '"' && l[i + 1] === '"') { c += '"'; i++; } else if (ch === '"') q = false; else c += ch; } else if (ch === '"') q = true; else if (ch === ",") { out.push(c); c = ""; } else c += ch; } out.push(c); return out; };
+  const [head, ...rows] = lines.map(split);
+  return { head: (head || []).map((h) => h.trim().toLowerCase()), rows };
+}
+const csvFiles = readdirSync(dir).filter((f) => f.toLowerCase().endsWith(".csv"));
 
 const queries = csv(join(dir, "Queries.csv"));
 const pages = csv(join(dir, "Pages.csv"));
@@ -91,6 +110,7 @@ const scene = [], other = [];
 for (const r of nonBrand) {
   const ep = matchEpisode(r.key);
   if (ep) byEpisode.set(ep.slug, [...(byEpisode.get(ep.slug) || []), r]);
+  else if (/\bpodcasts?\b/.test(n(r.key))) continue; // reported under podcast discovery
   else if (SCENE.test(n(r.key))) scene.push(r);
   else other.push(r);
 }
@@ -109,6 +129,45 @@ const unclicked = pages
 const seenSlugs = new Set(pages.map((p) => p.key.match(/\/episodes\/([^/]+)\/?$/)?.[1]).filter(Boolean));
 const invisible = episodes.filter((e) => !seenSlugs.has(e.slug));
 
+// Podcast-discovery searches: people looking for a show, not an artist.
+const DISCOVERY = /\bpodcasts?\b/;
+const discovery = nonBrand.filter((r) => DISCOVERY.test(n(r.key)) && !matchEpisode(r.key));
+const wPos = (rows) => { const i = sum(rows, "impressions"); return i ? (rows.reduce((a, r) => a + r.position * r.impressions, 0) / i).toFixed(1) : "n/a"; };
+
+// Transcript pages in search.
+const transcriptPages = pages.filter((p) => /\/transcript\/?$/.test(p.key));
+
+// Country split (Countries.csv from the same export).
+const countries = csv(join(dir, "Countries.csv"));
+const ca = countries.find((c) => /canada/i.test(c.key));
+const countryLine = countries.length
+  ? `Canada: ${ca ? ca.impressions : 0} of ${sum(countries, "impressions")} impressions (${pct(ca ? ca.impressions : 0, sum(countries, "impressions"))}), ${ca ? ca.clicks : 0} clicks.`
+  : "_No Countries.csv in this export._";
+
+// Referring domains (Search Console > Links > Top linking sites > Export).
+const linkFile = csvFiles.find((f) => /linking sites/i.test(f));
+let linkSection = "_Not included. Export Links > Top linking sites from Search Console into this folder to see them._";
+if (linkFile) {
+  const { rows } = csvRaw(join(dir, linkFile));
+  const domains = rows.map((r) => ({ domain: r[0], links: +r[1] || 0 })).filter((r) => r.domain);
+  linkSection = `${domains.length} referring domains.\n\n| Domain | Links |\n|---|---|\n${domains.slice(0, 20).map((d) => `| ${d.domain} | ${d.links} |`).join("\n")}`;
+}
+
+// AI assistant referrals from a GA4 Traffic acquisition export (session source).
+const AI_SOURCES = /chatgpt|openai|perplexity|gemini|bard|claude|copilot|you\.com|phind|deepseek|meta\.ai/i;
+let aiSection = "_Not included. Export GA4 Reports > Acquisition > Traffic acquisition (dimension: Session source) as CSV into this folder._";
+for (const f of csvFiles) {
+  const { head, rows } = csvRaw(join(dir, f));
+  const src = head.findIndex((h) => /session source|^source$|session source \/ medium/.test(h));
+  const ses = head.findIndex((h) => /^sessions$/.test(h));
+  if (src < 0 || ses < 0) continue;
+  const all = rows.reduce((a, r) => a + (+String(r[ses]).replace(/,/g, "") || 0), 0);
+  const ai = rows.filter((r) => AI_SOURCES.test(r[src] || ""));
+  const aiTotal = ai.reduce((a, r) => a + (+String(r[ses]).replace(/,/g, "") || 0), 0);
+  aiSection = `${aiTotal} of ${all} sessions (${pct(aiTotal, all)}) came from AI assistants (${f}).\n\n| Source | Sessions |\n|---|---|\n${ai.map((r) => `| ${r[src]} | ${r[ses]} |`).join("\n") || "| none | 0 |"}`;
+  break;
+}
+
 const today = new Date().toISOString().slice(0, 10);
 const out = `# Search report ${today}
 
@@ -120,6 +179,14 @@ Source: ${dir.replace(ROOT + "/", "")}
 - **Non-brand clicks: ${sum(nonBrand, "clicks")} (${pct(sum(nonBrand, "clicks"), totalClicks)})**, the number to watch. Brand ("inlet wire") clicks: ${sum(brand, "clicks")}.
 - Searches for a featured artist: ${[...byEpisode.values()].flat().length} queries, ${sum([...byEpisode.values()].flat(), "clicks")} clicks.
 - BC scene / place searches: ${scene.length} queries, ${sum(scene, "clicks")} clicks.
+- Non-brand average position (weighted by impressions): ${wPos(nonBrand)}. CTR: ${pct(sum(nonBrand, "clicks"), sum(nonBrand, "impressions"))}.
+- ${countryLine}
+
+## Podcast discovery searches
+
+People looking for a show rather than an artist ("canadian music podcast", "bc indie podcast"). This is the national goal. Average position ${wPos(discovery)}.
+
+${table(discovery.sort((a, b) => b.impressions - a.impressions), 20)}
 
 ## Searches by episode
 
@@ -146,6 +213,24 @@ Rewrite \`seo_title\` / \`seo_description\` for these so the result says plainly
 ## Published episodes with no impressions
 
 ${invisible.length ? invisible.map((e) => `- /episodes/${e.slug}/ (${e.artist})`).join("\n") + "\n\nRun URL Inspection on each in Search Console. If it says \"Crawled, currently not indexed\", the page usually needs more substance (an article, a transcript)." : "_Every published episode is getting impressions._"}
+
+## Transcript pages in search
+
+${transcriptPages.length ? table(transcriptPages.sort((a, b) => b.impressions - a.impressions), 20) : "_No transcript pages with impressions yet._"}
+
+## Referring domains
+
+${linkSection}
+
+## Visits from AI assistants
+
+${aiSection}
+
+Only visits that arrive with a referrer are counted. Many AI answers send no referrer, and mentions without a click can't be measured here. Treat this as a floor, not a total.
+
+## Third-party listings
+
+Tracked by hand in docs/mentions.md. Add a line when a directory or publication lists Inlet Wire, with the date you checked it.
 
 ## Other queries
 

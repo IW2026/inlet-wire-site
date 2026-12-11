@@ -12,4 +12,7 @@ Site forms → Google Apps Script web app → Google Sheet ("Inlet Wire Subscrib
 
 ## Security
 
-A security review of this system is in progress with its operator (details in the Drive handover, not here: this repo is public). Subscriber data, endpoint secrets and exports must never be committed or pasted into docs.
+- An open security item on the live Apps Script is being handled by its operator (details in the Drive handover, not here: this repo is public). Any export of subscriber data must require a secret kept in Apps Script "Script properties" and in a local `.env`, never in code.
+- Guards in this repo: `.gitignore` blocks spreadsheets, CSVs, `exports/` and anything named like "subscriber"; `npm run check:secrets` fails on data/export files or any file with several personal email addresses; `npm run seo:check` fails if a data or source file (csv, xlsx, gs, py, env, zip...) would end up in the published site. All three run in CI.
+- `sync-subscribers.py` writes `subscribers.xlsx` to the folder ABOVE the repo, so it can't be committed by accident.
+- Never paste subscriber data into docs, issues, chats or commit messages.

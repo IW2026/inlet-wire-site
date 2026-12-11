@@ -37,9 +37,20 @@ for (const f of files) {
     for (const [re, label] of PATTERNS) if (re.test(line)) hits.push(`${f}:${i + 1}  ${label}`);
   });
 }
+// Personal data: subscriber lists, exports, spreadsheets. The repo is public.
+const DATA_FILE = /(\.(xlsx|xls|csv|tsv)$|subscriber)/i;
+const ALLOWED_EMAILS = /@(inletwire\.com|example\.com|anthropic\.com|forgettheg\.com|users\.noreply\.github\.com)$|^inletwire@gmail\.com$|@\dx\./i;
+for (const f of files) {
+  if (DATA_FILE.test(f) && !/^(src|scripts|docs)\/.*\.(astro|mjs|md|ts|gs|py)$/.test(f)) hits.push(`${f}  data/export file (subscriber lists and exports must never be committed)`);
+  if (SKIP.some((r) => r.test(f))) continue;
+  let text; try { text = readFileSync(f, "utf8"); } catch { continue; }
+  const emails = new Set((text.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}/g) || []).filter((e) => !ALLOWED_EMAILS.test(e)));
+  if (emails.size >= 3) hits.push(`${f}  contains ${emails.size} personal-looking email addresses (possible subscriber data)`);
+}
+
 if (hits.length) {
   console.error("Possible secrets found (values not shown):\n  " + hits.join("\n  "));
-  console.error("\nMove them to .env (see .env.example) and rotate any that were ever pushed.");
+  console.error("\nSecrets: move to .env (see .env.example) and rotate any that were ever pushed.\nPersonal data or exports: remove from git; if already pushed, it is public and needs cleaning from history.");
   process.exit(1);
 }
 console.log(`No secrets found in ${files.length} tracked files.`);

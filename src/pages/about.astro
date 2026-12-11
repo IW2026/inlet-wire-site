@@ -1,27 +1,33 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { FACTS, IDS, ADDRESS } from "../lib/identity";
 
 const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
-  "@id": "https://inletwire.com/#eric-chan",
+  "@id": IDS.host,
   name: "Eric Chan",
   url: "https://inletwire.com/about/",
-  jobTitle: "Podcast Host",
-  description: "Host of Inlet Wire. Producer, audio engineer, and music curator based in Metro Vancouver, BC.",
-  worksFor: {
-    "@type": "Organization",
-    "@id": "https://inletwire.com/#organization",
-    name: "Inlet Wire",
-  },
-  sameAs: [
-    "https://www.instagram.com/inletwire",
-  ],
+  jobTitle: "Host and producer, Inlet Wire",
+  description: "Host and producer of Inlet Wire. Producer, audio engineer and music curator based in Metro Vancouver, BC.",
+  worksFor: { "@id": IDS.organization },
+  homeLocation: { "@type": "Place", name: "Metro Vancouver, British Columbia, Canada", address: ADDRESS },
   knowsAbout: ["Podcasting", "Music Production", "Audio Engineering", "British Columbia Music", "Independent Music"],
   alumniOf: [
     { "@type": "EducationalOrganization", name: "BCIT", description: "Radio Arts & Entertainment" },
     { "@type": "EducationalOrganization", name: "SAE Institute", description: "Recording Arts" },
   ],
+};
+
+const aboutPageJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "@id": "https://inletwire.com/about/#webpage",
+  url: "https://inletwire.com/about/",
+  name: "About Inlet Wire",
+  isPartOf: { "@id": IDS.website },
+  about: { "@id": IDS.podcast },
+  mainEntity: { "@id": IDS.organization },
 };
 
 const breadcrumbJsonLd = {
@@ -34,10 +40,10 @@ const breadcrumbJsonLd = {
 };
 ---
 <BaseLayout
-  title="About — BC Artist Interviews by Eric Chan"
+  title="About: Independent Music Podcast from BC, Canada"
   path="/about/"
-  description="Inlet Wire is a BC music podcast hosted by Eric Chan. In-depth interviews with the independent artists shaping the sound of Vancouver and beyond."
-  jsonLd={[personJsonLd, breadcrumbJsonLd]}
+  description="Inlet Wire is an independent Canadian music podcast from Metro Vancouver. Host Eric Chan talks with artists from British Columbia every week."
+  jsonLd={[personJsonLd, aboutPageJsonLd, breadcrumbJsonLd]}
 >
   <section class="hero">
     <div class="container" style="text-align: center;">
@@ -51,6 +57,15 @@ const breadcrumbJsonLd = {
       <p>Inlet Wire is your direct line to BC artists. Each week, host Eric Chan sits down with an artist from the BC independent scene for a short, edited conversation — built to last past the release cycle and into the work itself. Listen in, and you are part of how BC artists get heard.</p>
       <p><a class="link" href="/episodes/">The show</a> is built on conversations that go past the press release. Who these artists are, how they got here, what they are making, and why it matters in the place they are making it.</p>
 
+      <h2>At a glance</h2>
+      <ul class="facts">
+        <li><strong>What it is:</strong> an independently produced Canadian music podcast</li>
+        <li><strong>Based in:</strong> {FACTS.basedIn}</li>
+        <li><strong>Who it's with:</strong> {FACTS.focus}</li>
+        <li><strong>Format:</strong> {FACTS.format}</li>
+        <li><strong>Host and producer:</strong> Eric Chan</li>
+        <li><strong>Since:</strong> {FACTS.launched}</li>
+      </ul>
       <h2>Editorial stance</h2>
       <p>Inlet Wire is a time capsule of BC's music scene as it is actually happening. No rankings, no hype cycles, no tastemaker energy. Just artists talking about their work with someone who cares about getting it right.</p>
 

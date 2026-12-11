@@ -1,5 +1,6 @@
 import type { APIRoute } from "astro";
 import { getCollection } from "astro:content";
+import { SHORT_DESCRIPTION, LONG_DESCRIPTION, FACTS, TAGLINE, CONTACT_EMAIL, RECOGNITION } from "../lib/identity";
 
 export const GET: APIRoute = async () => {
   const episodes = (await getCollection("episodes", ({ data }) => !data.draft && data.episode_number < 900))
@@ -8,27 +9,32 @@ export const GET: APIRoute = async () => {
   const episodeLines = episodes
     .map((ep) => {
       const url = `https://inletwire.com/episodes/${ep.slug}/`;
-      return `- [Ep. ${ep.data.episode_number} — ${ep.data.artist}: ${ep.data.title}](${url}): ${ep.data.description}`;
+      return `- [Ep. ${ep.data.episode_number}, ${ep.data.artist}: ${ep.data.title}](${url}): ${ep.data.description}`;
     })
     .join("\n");
 
+  // Optional and experimental: Google Search does not use llms.txt, some other
+  // tools may. Facts come from src/lib/identity.ts so they match the site.
   const content = `# Inlet Wire
 
-> Inlet Wire is a Canadian music podcast hosted by Eric Chan. Weekly short-form interviews (~10 minutes) with independent artists from British Columbia — your direct line to the artists shaping the sound of Canadian music. New episodes every Monday.
+> ${SHORT_DESCRIPTION}
 
-Inlet Wire covers BC artists across genres including indie rock, folk, pop, and alternative. Each episode is an edited, story-forward conversation built to last past the release cycle. The show is an independent media brand based in Metro Vancouver, BC, Canada.
+${LONG_DESCRIPTION}
 
 ## About
 
-- **Host:** Eric Chan (Metro Vancouver, BC, Canada)
-- **Format:** Weekly interview podcast, approximately 10 minutes per episode
-- **Focus:** Independent artists from British Columbia, Canada
-- **Tagline:** Your direct line to BC artists
-- **Editorial stance:** Time-capsule journalism — no rankings, no hype cycles, no promo-speak. Artists talking about their work with someone who cares about getting it right.
+- **Host and producer:** Eric Chan
+- **Based in:** ${FACTS.basedIn}
+- **Format:** ${FACTS.format}
+- **Focus:** ${FACTS.focus}
+- **Schedule:** ${FACTS.schedule}
+- **Launched:** ${FACTS.launched}
+- **Tagline:** ${TAGLINE}
+- **Editorial stance:** A time capsule of BC's music scene. No rankings, no hype cycles, no promo talk. Artists talking about their work with someone who cares about getting it right.
 - **Website:** https://inletwire.com
-- **Contact:** contact@inletwire.com
+- **Contact:** ${CONTACT_EMAIL}
 - **RSS Feed:** https://anchor.fm/s/10edfd0cc/podcast/rss
-- **Started:** February 2026
+${RECOGNITION.map((r) => `- **Listed in:** ${r.name} (${r.url})`).join("\n")}
 
 ## Host
 
@@ -48,17 +54,16 @@ Eric Chan is a producer, audio engineer, and music curator based in Metro Vancou
 
 - Instagram: https://www.instagram.com/inletwire
 - TikTok: https://www.tiktok.com/@inletwire
-- Facebook: https://www.facebook.com/inletwire
 - YouTube: https://www.youtube.com/@inletwire
 
 ## Pages
 
 - [Home](https://inletwire.com/): Latest episode, recent episodes archive, BC artist playlists
 - [Episodes](https://inletwire.com/episodes/): Full archive of all Inlet Wire episodes
-- [Playlists](https://inletwire.com/playlists/): Spotify playlists — The Sound of BC (featured artists) and Full Episodes
+- [Playlists](https://inletwire.com/playlists/): Spotify playlists, The Sound of BC (featured artists) and Full Episodes
 - [About](https://inletwire.com/about/): About Inlet Wire and host Eric Chan
 - [Contact](https://inletwire.com/contact/): Press, sponsorship, and artist submissions
-- [Media Kit](https://inletwire.com/media-kit/): Brand assets and sponsorship information
+- [Media Kit](https://inletwire.com/media-kit/): Press facts, descriptions, official links and contact
 
 ## Episodes
 

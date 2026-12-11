@@ -2,7 +2,9 @@
 
 From the December 2026 audit (delivered to Eric separately). Effort is working time for an AI coding agent with Eric reviewing. Update the status column as work lands.
 
-## Done (consolidation branch, Dec 2026)
+## Done and live (Dec 2026)
+
+Consolidation (PR #4, merged 2026-12-11):
 
 - Spotify credentials moved out of code into `.env`; `push.sh` retired; `check:secrets`.
 - `site.config.mjs`, `.env.example`, `brand/` (tokens, OFL fonts, logo masters).
@@ -11,11 +13,21 @@ From the December 2026 audit (delivered to Eric separately). Effort is working t
 - `check:episodes` and CI on pull requests.
 - Accessibility and meta-description fixes from the audit.
 
+National discoverability (PR #6, merged 2026-12-11):
+- `src/lib/identity.ts` as the single source for descriptions, facts, profiles, listings.
+- New homepage title and description; About "At a glance"; Media Kit press facts.
+- Connected schema graph; `@id` reference check in `seo:check`.
+- AI search agents allowed; portfolio pages excluded everywhere; GA4 production-only.
+- Search report: discovery searches, Canada share, referring domains, AI-assistant visits.
+- `/discover/` template and `check:guides` (no guides published yet).
+- Subscriber-data guards (gitignore, `check:secrets`, deploy artifact check).
+
 ## Needs Eric (accounts)
 
-- Rotate the Spotify client secret (old one is public in git history).
 - Revoke any old GitHub personal access tokens kept in files; use GitHub Desktop or `gh auth login`.
-- Finish the newsletter security review with its operator (`docs/newsletter.md`).
+- Newsletter: the open security item on the live Apps Script (see Drive handover). High priority.
+- Paste the master description (`SHORT_DESCRIPTION` / `LONG_DESCRIPTION` in `src/lib/identity.ts`) into Spotify for Creators, Apple Podcasts Connect and other directories.
+- Confirm the Facebook page, then add it to `SAME_AS`.
 - Link the Mac folders so an agent can look for the unmerged Nov 2026 work (ListenOn component, Amazon/Pocket Casts links, chapters, Apple banner) and bring in the "Article Writer — Standalone Prompt Pack" and the ChatGPT handoff export.
 
 ## Next
@@ -27,6 +39,9 @@ From the December 2026 audit (delivered to Eric separately). Effort is working t
 | P2 | `npm run episode:new -- <spotify-url>`: fetch RSS/Apple/iHeart/durations, cover resize + WebP, OG card, frontmatter and transcript stubs | 10 to 14 h | Removes most manual lookups in `docs/publishing.md` |
 | P2 | Graphics engine (`tools/graphics`): HTML/CSS templates rendered by Playwright from episode data + `promo/<slug>.yml` quotes file. Editorial carousel, swipe carousel, cover, OG card first | 16 to 20 h | Replaces the Python OG script |
 | P2 | Graphics engine: story, YouTube thumbnail, named carousel formats, quote card | 10 to 14 h | |
+| P1 | Backlinks: ask each past guest to link their episode page (note in `npm run promo`), log in `docs/mentions.md` | ongoing | Highest-value links |
+| P1 | Directory listings: Podchaser, Listen Notes, Podcast Index, FeedSpot Canada list | 1 to 2 h | Eric's accounts |
+| P1 | Discover guide 1 (BC indie music), then guide 2 (Canadian podcasts) | per guide | Eric writes and approves |
 | P2 | Gallery carousels for earlier episodes | per episode | Eric asked for these |
 | P3 | Analytics step 1: Looker Studio (GA4 + Search Console) | 2 to 3 h | `docs/analytics.md` |
 | P3 | Analytics step 2: API pulls + platform CSVs + private dashboard | 15 to 25 h | |

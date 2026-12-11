@@ -1,0 +1,178 @@
+---
+/**
+ * /discover/ hub and /discover/<slug>/ guides.
+ *
+ * Builds NOTHING until at least one guide is published (draft: false AND
+ * editor_approved: true, see src/lib/guides.ts). No placeholder pages, no
+ * empty hub. Template and editorial rules: docs/templates/guide.md.
+ */
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import EpisodeCard from "../../components/EpisodeCard.astro";
+import FollowCTA from "../../components/FollowCTA.astro";
+import { getCollection, type CollectionEntry } from "astro:content";
+import { publishedGuides } from "../../lib/guides";
+import { IDS } from "../../lib/identity";
+import { PLAYLISTS } from "../../../site.config.mjs";
+
+export async function getStaticPaths() {
+  const guides = await publishedGuides();
+  if (!guides.length) return [];
+  return [
+    { params: { slug: undefined }, props: { guide: null, guides } },
+    ...guides.map((g) => ({ params: { slug: g.slug }, props: { guide: g, guides } })),
+  ];
+}
+
+interface Props {
+  guide: CollectionEntry<"guides"> | null;
+  guides: CollectionEntry<"guides">[];
+}
+const { guide, guides } = Astro.props;
+
+const episodes = await getCollection("episodes", ({ data }) => !data.draft && data.episode_number < 900);
+const bySlug = new Map(episodes.map((e) => [e.slug, e]));
+const fmt = (d: Date) => d.toLocaleDateString("en-CA", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+
+let page: any = {};
+if (guide) {
+  const { Content } = await guide.render();
+  const url = `https://inletwire.com/discover/${guide.slug}/`;
+  const featured = guide.data.featured_episodes.map((s) => bySlug.get(s)).filter(Boolean) as CollectionEntry<"episodes">[];
+  page = {
+    Content,
+    url,
+    featured,
+    path: `/discover/${guide.slug}/`,
+    title: guide.data.seo_title ?? guide.data.title,
+    description: guide.data.seo_description ?? guide.data.dek,
+    jsonLd: [
+      {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "@id": `${url}#article`,
+        headline: guide.data.title,
+        description: guide.data.seo_description ?? guide.data.dek,
+        url,
+        datePublished: guide.data.publish_date.toISOString(),
+        dateModified: (guide.data.updated_date ?? guide.data.publish_date).toISOString(),
+        inLanguage: "en-CA",
+        author: { "@id": IDS.host },
+        publisher: { "@id": IDS.organization },
+        isPartOf: { "@id": IDS.website },
+        about: { "@id": IDS.podcast },
+        mentions: featured.map((e) => ({ "@id": `https://inletwire.com/episodes/${e.slug}/#episode` })),
+        ...(guide.data.og_image ? { image: `https://inletwire.com${guide.data.og_image}` } : {}),
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: "https://inletwire.com/" },
+          { "@type": "ListItem", position: 2, name: "Discover", item: "https://inletwire.com/discover/" },
+          { "@type": "ListItem", position: 3, name: guide.data.title, item: url },
+        ],
+      },
+    ],
+  };
+} else {
+  page = {
+    path: "/discover/",
+    title: "Discover BC and Canadian Independent Music",
+    description: "Listening guides from Inlet Wire, built from our interviews with BC artists, our playlists and what we hear in the scene.",
+    jsonLd: [
+      {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "@id": "https://inletwire.com/discover/#collection",
+        name: "Discover",
+        url: "https://inletwire.com/discover/",
+        isPartOf: { "@id": IDS.website },
+        hasPart: guides.map((g) => ({ "@id": `https://inletwire.com/discover/${g.slug}/#article` })),
+      },
+    ],
+  };
+}
+const playlistId = guide?.data.playlist_id ?? PLAYLISTS.soundOfBC;
+---
+<BaseLayout
+  title={page.title}
+  description={page.description}
+  path={page.path}
+  ogType={guide ? "article" : "website"}
+  ogImage={guide?.data.og_image}
+  jsonLd={page.jsonLd}
+  articlePublishedTime={guide?.data.publish_date.toISOString()}
+  articleModifiedTime={(guide?.data.updated_date ?? guide?.data.publish_date)?.toISOString()}
+  articleSection="Discover"
+>
+  {guide ? (
+    <>
+      <section class="hero">
+        <div class="container prose">
+          <p class="meta"><a class="link" href="/discover/">Discover</a></p>
+          <h1>{guide.data.title}</h1>
+          <p class="lede">{guide.data.dek}</p>
+          <p class="meta">By {guide.data.author} · {fmt(guide.data.publish_date)}{guide.data.updated_date ? ` · Updated ${fmt(guide.data.updated_date)}` : ""}</p>
+        </div>
+      </section>
+
+      <section>
+        <div class="container prose">
+          <page.Content />
+        </div>
+      </section>
+
+      {page.featured.length > 0 && (
+        <section>
+          <div class="container">
+            <h2>Episodes in this guide</h2>
+            <div class="episode-grid">
+              {page.featured.map((ep) => <EpisodeCard ep={ep} />)}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <section>
+        <div class="container prose">
+          <h2>Keep listening</h2>
+          <iframe
+            title="Inlet Wire playlist on Spotify"
+            class="spotify-embed playlist"
+            src={`https://open.spotify.com/embed/playlist/${playlistId}?utm_source=generator`}
+            loading="lazy"
+          ></iframe>
+          {guide.data.sources.length > 0 && (
+            <>
+              <h2>Sources and further listening</h2>
+              <ul class="facts">
+                {guide.data.sources.map((s) => <li><a class="link" href={s.url} rel="noopener">{s.title}</a></li>)}
+              </ul>
+            </>
+          )}
+          <p>Know an artist we should hear? <a class="link" href="/submit/">Here's how to send music</a>.</p>
+          <FollowCTA />
+        </div>
+      </section>
+    </>
+  ) : (
+    <>
+      <section class="hero">
+        <div class="container prose">
+          <h1>Discover</h1>
+          <p class="lede">Listening guides built from our interviews, our playlists and what we hear in the scene.</p>
+        </div>
+      </section>
+      <section>
+        <div class="container prose">
+          {guides.map((g) => (
+            <article>
+              <h2><a class="link" href={`/discover/${g.slug}/`}>{g.data.title}</a></h2>
+              <p>{g.data.dek}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+    </>
+  )}
+</BaseLayout>

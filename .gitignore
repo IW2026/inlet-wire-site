@@ -14,7 +14,14 @@ dist/
 .gh-token
 *.pem
 *.key
-subscribers*.xlsx
+# Subscriber and analytics exports never belong in this public repo
+*.xlsx
+*.xls
+*.csv
+*subscriber*
+*Subscriber*
+exports/
+gsc-export*/
 
 # Stray nested repo — must never be committed
 inlet/

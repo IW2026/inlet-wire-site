@@ -211,3 +211,51 @@ No API, no account linking. Change titles and pages based on this, not on guesse
 - Revisit hub/artist pages using the rules in section 4
 - Fill one or two stub episodes, or add transcripts to older episodes that don't have one
 - `npm run seo:check` after any design change
+
+## 10. National discoverability (December 2026)
+
+Goal: be found by people who don't know Inlet Wire yet, searching things like "Canadian independent music podcast" or "BC music podcast", in Google, Bing and AI assistants. BC stays the editorial focus; "Canadian" describes where the show is from, never a claim that it covers every province.
+
+### What official guidance says (checked 2026-12-11)
+
+- Google: there are no special requirements for AI Overviews or AI Mode. Normal SEO applies: crawlable, internally linked, useful pages. Google Search does not use `llms.txt`, needs no special AI markup, and treats mass-produced pages aimed at query variations as scaled content abuse. Unique, first-hand content is what helps. (developers.google.com/search/docs/fundamentals/ai-optimization-guide)
+- OpenAI: `OAI-SearchBot` decides whether a site can appear in ChatGPT search answers. Allow it in robots.txt. `ChatGPT-User` is user-initiated and may not follow robots.txt. `GPTBot` is training only and does not affect search. (developers.openai.com/api/docs/bots)
+- Bing (and Copilot): IndexNow on every deploy is already in place.
+
+### What changed
+
+- **One identity, written once:** `src/lib/identity.ts` holds the short and long descriptions, facts, official profiles and verified listings. The homepage meta, JSON-LD, About, Media Kit and `llms.txt` all read from it. Edit there, not page by page.
+- **Homepage:** title "Inlet Wire | Canadian Independent Music Podcast & BC Artist Interviews", description from `HOME_DESCRIPTION`. Hero, tagline and layout unchanged.
+- **Schema graph:** Organization, Person (host), WebSite and PodcastSeries now point at each other by `@id`; episodes already point at the series, host and organization. Removed: the `keywords` arrays (every episode tag dumped into the homepage schema, ignored by search engines and reads as stuffing) and the WebSite `SearchAction` (Google retired the sitelinks search box in 2024). The host's `sameAs` no longer points at the brand's Instagram.
+- **About:** an "At a glance" fact list.
+- **Media Kit:** press facts (short and long description, show facts, official links, RSS, listings with the date checked) and how to link to an episode.
+- **robots.txt:** current AI search agents allowed by name (OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot, Perplexity-User). Retired agent names removed. Training crawlers stay allowed on public pages; to opt out of training only, set those groups to `Disallow: /`. Search visibility is unaffected either way.
+- **llms.txt:** kept as an optional, experimental file. Its facts now match the site.
+- **check:episodes:** also warns on missing city, `seo_description` and artist links.
+- **search-report:** adds podcast-discovery searches, weighted average position, Canada's share, transcript pages, referring domains and AI-assistant visits (see below).
+
+### Measuring (monthly, 10 minutes)
+
+Put these exports in one folder and run `npm run search-report -- <folder>`:
+
+1. Search Console > Performance > Search results > last 3 months > Export > CSV. Unzip (gives Queries.csv, Pages.csv, Countries.csv and more).
+2. Search Console > Links > Top linking sites > Export > CSV (referring domains).
+3. GA4 > Reports > Acquisition > Traffic acquisition, primary dimension "Session source", last month, Share > Download CSV (AI assistant visits).
+
+What it can and can't tell you: everything in the report is measured. Visits from AI assistants only count when the assistant sends a referrer, so it is a floor. There is no reliable way to measure how often an assistant mentions Inlet Wire without a click; don't estimate it. Track listings by hand in `docs/mentions.md`.
+
+### Third-party listings
+
+Only state what you've checked on the live page, with the date. As of 2026-12-11: listed in FeedSpot's British Columbia Music Podcasts; not yet in FeedSpot's 100 Best Canadian Music Podcasts. Rankings on those lists move, so the site says "listed", not a rank.
+
+### Safeguards checked before the national SEO pull request
+
+- **Portfolio pages** (`/portfolio`, `/eric_portfolio`): noindex meta tag, `X-Robots-Tag` header (`public/_headers`), not in the sitemap or llms.txt, and disallowed for every AI agent group in robots.txt. Googlebot and Bingbot are deliberately allowed to fetch them so they can read the noindex; a Disallow would hide it.
+- **IndexNow** only submits when Netlify's `CONTEXT` is `production`; previews and branch deploys skip it.
+- **Analytics**: the GA4 tag loads only on `inletwire.com`. Deploy previews, branch deploys and local dev send nothing. Netlify also serves previews with `x-robots-tag: noindex`.
+- **Structured data**: `npm run seo:check` now fails if any `@id` reference points at an entity no page defines, or if one `@id` is used with two types.
+- **sameAs**: only profiles confirmed live on 2026-12-11 (Spotify, Apple Podcasts, YouTube, Instagram, TikTok for the organization; plus iHeart and Amazon Music for the podcast). Facebook is linked in the footer but couldn't be confirmed behind its login wall; add `PROFILES.facebook` to `SAME_AS` in `src/lib/identity.ts` once confirmed.
+
+### Discover
+
+`/discover/` is built (hub, guide template, `check:guides`) but generates no pages until a guide has `draft: false` and `editor_approved: true`. Workflow and briefs: `docs/guides/`.

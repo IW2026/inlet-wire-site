@@ -3,7 +3,11 @@ Allow: /
 Disallow: /portfolio
 Disallow: /eric_portfolio
 
-# Major search + AI crawlers — explicit allow, portfolio blocked
+# Search engines: allowed everywhere ON PURPOSE, portfolio included. Google and
+# Bing must be able to fetch /portfolio and /eric_portfolio to see their noindex
+# (meta tag + X-Robots-Tag header). A robots.txt Disallow would hide the noindex
+# and the bare URL could still be indexed from a link. AI agents below are
+# disallowed from those paths as well, since not all of them honour noindex.
 User-agent: Googlebot
 Allow: /
 
@@ -16,29 +20,59 @@ Allow: /
 User-agent: Applebot
 Allow: /
 
-User-agent: GPTBot
+# AI search and assistants: allowed, so Inlet Wire can be found and cited.
+# OpenAI: OAI-SearchBot decides ChatGPT search inclusion. ChatGPT-User is
+# user-initiated fetching.
+User-agent: OAI-SearchBot
 Allow: /
 Disallow: /portfolio
 Disallow: /eric_portfolio
 
-User-agent: OAI-SearchBot
-Allow: /
-
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /portfolio
+Disallow: /eric_portfolio
+
+# Anthropic: Claude-SearchBot (search), Claude-User (user-initiated).
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /portfolio
+Disallow: /eric_portfolio
+
+User-agent: Claude-User
+Allow: /
+Disallow: /portfolio
+Disallow: /eric_portfolio
+
+# Perplexity: PerplexityBot (index), Perplexity-User (user-initiated).
+User-agent: PerplexityBot
+Allow: /
+Disallow: /portfolio
+Disallow: /eric_portfolio
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /portfolio
+Disallow: /eric_portfolio
+
+# AI model training crawlers: allowed for public pages, not the unlisted ones.
+# To opt out of training only, change these to Disallow: / (search above is unaffected).
+User-agent: GPTBot
+Allow: /
+Disallow: /portfolio
+Disallow: /eric_portfolio
 
 User-agent: ClaudeBot
 Allow: /
 Disallow: /portfolio
 Disallow: /eric_portfolio
 
-User-agent: Claude-Web
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
 User-agent: Google-Extended
+Allow: /
+Disallow: /portfolio
+Disallow: /eric_portfolio
+
+User-agent: Applebot-Extended
 Allow: /
 Disallow: /portfolio
 Disallow: /eric_portfolio
@@ -48,10 +82,6 @@ Disallow: /portfolio
 Disallow: /eric_portfolio
 
 User-agent: Bytespider
-Disallow: /portfolio
-Disallow: /eric_portfolio
-
-User-agent: anthropic-ai
 Disallow: /portfolio
 Disallow: /eric_portfolio
 

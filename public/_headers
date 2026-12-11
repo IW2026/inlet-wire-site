@@ -49,3 +49,15 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN
+
+# Unlisted portfolio pages: keep out of every index, including AI search.
+# The pages also carry <meta name="robots" content="noindex...">; the header
+# covers crawlers that read headers but not HTML.
+/portfolio
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet, noimageindex
+/portfolio/*
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet, noimageindex
+/eric_portfolio
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet, noimageindex
+/eric_portfolio/*
+  X-Robots-Tag: noindex, nofollow, noarchive, nosnippet, noimageindex

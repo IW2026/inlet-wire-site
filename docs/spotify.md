@@ -14,7 +14,7 @@ Spotify for Creators also accepts uploaded SRT/VTT transcripts per episode and h
 - `scripts/fetch-playlist-info.mjs` prints playlist names and descriptions.
 - They use the Spotify Web API "client credentials" flow with the Inlet Wire Spotify app. Credentials come from `.env` (`SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET`), never from the code.
 
-**History:** until Dec 2026 the credentials were hard-coded in both scripts in this public repo. They must be rotated in the Spotify developer dashboard (Dashboard, the app, Settings, rotate client secret). The old values remain in git history and must be treated as public.
+**History:** until Dec 2026 the credentials were hard-coded in both scripts in this public repo. The secret was rotated on 2026-12-11 (the old value in git history no longer works). The app, "Inlet Wire Tools", is currently blocked from the Web API because the account has no Premium.
 
 **Platform limits:** since Feb 11, 2026 (existing apps from Mar 9, 2026) Spotify's Development Mode needs the app owner to have Spotify Premium, allows up to five authorised users and a reduced set of endpoints. The Inlet Wire Spotify account does **not** have Premium (Dec 2026), so these scripts may stop working. They are a convenience only: `spotify_episode_id` can always be copied from the episode URL by hand.
 

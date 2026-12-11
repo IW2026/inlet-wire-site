@@ -11,7 +11,8 @@ import { readdir, readFile, writeFile } from "fs/promises";
 import { join, dirname } from "path";
 import { fileURLToPath } from "url";
 
-const SHOW_ID   = "1876137985";
+import { PODCAST } from "../site.config.mjs";
+const SHOW_ID = PODCAST.appleShowId; // Apple Podcasts show ID
 const EPISODES_DIR = join(dirname(fileURLToPath(import.meta.url)), "../src/content/episodes");
 
 // ── 1. Fetch all episodes from iTunes ────────────────────────────

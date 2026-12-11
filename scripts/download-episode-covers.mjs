@@ -11,7 +11,8 @@ import fs               from "fs";
 import path             from "path";
 import { fileURLToPath } from "url";
 
-const SHOW_ID   = "1876137985"; // Apple Podcasts show ID
+import { PODCAST } from "../site.config.mjs";
+const SHOW_ID = PODCAST.appleShowId; // Apple Podcasts show ID
 
 const __dirname    = path.dirname(fileURLToPath(import.meta.url));
 const EPISODES_DIR = path.resolve(__dirname, "../src/content/episodes/");

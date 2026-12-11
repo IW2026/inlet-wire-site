@@ -1,0 +1,32 @@
+# Runs on every pull request and on pushes to main.
+# Netlify does the real deploy; this only checks that the site builds and
+# that nothing obviously broken (or secret) is about to ship.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Secret scan
+        run: npm run check:secrets
+      - name: Episode check
+        run: npm run check:episodes
+      - name: Build
+        run: npm run build
+      - name: SEO check
+        run: npm run seo:check

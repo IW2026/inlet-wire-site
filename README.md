@@ -1,6 +1,8 @@
 # Inlet Wire — Website
 
-Static site for Inlet Wire, built with Astro. Hosted on Netlify, rebuilt and redeployed automatically on every push to `main` (see `netlify.toml`). SEO notes and the episode publishing workflow live in `docs/SEO.md`.
+Static site for Inlet Wire, built with Astro. Hosted on Netlify, rebuilt and redeployed automatically on every push to `main` (see `netlify.toml`).
+
+**Start with `AGENTS.md`** (for people and AI agents alike). The full episode workflow is `docs/publishing.md`; everything else is indexed in `AGENTS.md`.
 
 ## Local setup (one time)
 
@@ -122,8 +124,9 @@ guests:
 - [ ] Run `npm run build` locally before pushing
 
 3. Write the article body below the frontmatter using normal Markdown. Aim for 400 to 600 words, with `##` and `###` subheads for SEO.
-4. Open GitHub Desktop. Review the change, write a short commit summary ("Add Molly Annelle episode"), click Commit to main, then Push origin.
-5. Site rebuilds on Netlify and goes live in about a minute.
+4. Run `npm run build && npm run check`.
+5. In GitHub Desktop, create a branch (`episode/<slug>`), commit, push, and open a pull request. CI checks it and Netlify posts a preview link.
+6. After approval, merge. The site rebuilds on Netlify and goes live in about a minute. Full steps: `docs/publishing.md`.
 
 ## Where to find Spotify IDs
 

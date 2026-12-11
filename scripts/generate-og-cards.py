@@ -13,6 +13,8 @@ Run from repo root:
     pip install Pillow numpy
     python3 scripts/generate-og-cards.py
 
+Fonts come from brand/fonts, so this runs the same on macOS, Linux and CI.
+
 The existing cover at public/images/episodes/ep-XX-cover.jpg is required.
 Missing covers are logged and skipped.
 """
@@ -36,10 +38,12 @@ FG = (255, 255, 255)
 MUTED = (170, 170, 170)
 
 
-# Pick the first available bold/regular sans the machine has installed.
-# On macOS, Montserrat/Inter via Font Book will work. On Linux,
-# Liberation Sans is a safe default.
+# Brand fonts ship in brand/fonts (SIL Open Font License), so the cards look
+# the same on any machine or in CI. System paths are only a fallback; if the
+# script falls back, it says so, because the card will NOT match the others.
+BRAND_FONTS = REPO_ROOT / "brand" / "fonts"
 FONT_BOLD_CANDIDATES = [
+    str(BRAND_FONTS / "Montserrat-Black.ttf"),
     "/System/Library/Fonts/Supplemental/Montserrat-Black.ttf",
     "/Library/Fonts/Montserrat-Black.ttf",
     "/usr/share/fonts/truetype/montserrat/Montserrat-Black.ttf",
@@ -47,6 +51,7 @@ FONT_BOLD_CANDIDATES = [
     "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
 ]
 FONT_REG_CANDIDATES = [
+    str(BRAND_FONTS / "Inter-Regular.ttf"),
     "/System/Library/Fonts/Supplemental/Inter.ttc",
     "/Library/Fonts/Inter-Regular.ttf",
     "/usr/share/fonts/truetype/inter/Inter-Regular.ttf",
@@ -65,6 +70,9 @@ def pick_font(candidates):
 
 FONT_BOLD = pick_font(FONT_BOLD_CANDIDATES)
 FONT_REG = pick_font(FONT_REG_CANDIDATES)
+if not str(FONT_BOLD).startswith(str(BRAND_FONTS)) or not str(FONT_REG).startswith(str(BRAND_FONTS)):
+    print("WARNING: brand fonts missing from brand/fonts, using", FONT_BOLD, FONT_REG,
+          "- cards will not match the rest of the set.", file=sys.stderr)
 
 
 def load_logo_white(target_height: int) -> Image.Image:

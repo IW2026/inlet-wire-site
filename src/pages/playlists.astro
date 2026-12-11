@@ -20,7 +20,7 @@ const breadcrumbJsonLd = {
 <BaseLayout
   title="Playlists — Every BC Artist & Episode"
   path="/playlists/"
-  description="Two Spotify playlists from Inlet Wire. The Sound of BC gathers featured artists and the BC scene picks Eric keeps coming back to; Full Episodes archives every conversation."
+  description="Two Inlet Wire playlists on Spotify: The Sound of BC, with featured artists and Eric's BC scene picks, and Full Episodes, every conversation in one place."
   jsonLd={[breadcrumbJsonLd]}
 >
 
@@ -44,6 +44,7 @@ const breadcrumbJsonLd = {
       </div>
       <iframe
         class="spotify-embed playlist-large"
+        title="Spotify player: INLET WIRE : The Sound of BC playlist"
         src={`https://open.spotify.com/embed/playlist/${featuredPlaylistId}?utm_source=generator`}
         loading="lazy"
         allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
@@ -62,6 +63,7 @@ const breadcrumbJsonLd = {
       </div>
       <iframe
         class="spotify-embed playlist-large"
+        title="Spotify player: Inlet Wire full episodes playlist"
         src={`https://open.spotify.com/embed/playlist/${allEpisodesPlaylistId}?utm_source=generator`}
         loading="lazy"
         allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
@@ -80,7 +82,8 @@ const breadcrumbJsonLd = {
               <iframe
                 class="spotify-embed compact"
                 style="margin-top: 1rem;"
-                src={`https://open.spotify.com/embed/playlist/${ep.data.featured_playlist_id}?utm_source=generator`}
+                title={`Spotify player: playlist featured with ${ep.data.artist}`}
+        src={`https://open.spotify.com/embed/playlist/${ep.data.featured_playlist_id}?utm_source=generator`}
                 loading="lazy"
                 allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
               ></iframe>

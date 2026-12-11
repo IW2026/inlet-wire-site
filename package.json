@@ -12,11 +12,17 @@
     "seo:check": "node scripts/seo-check.mjs",
     "prep": "node scripts/prepare-episode.mjs",
     "promo": "node scripts/promo-pack.mjs",
-    "search-report": "node scripts/search-report.mjs"
+    "search-report": "node scripts/search-report.mjs",
+    "check:episodes": "node scripts/check-episodes.mjs",
+    "check:secrets": "node scripts/check-secrets.mjs",
+    "check": "npm run check:secrets && npm run check:episodes && npm run seo:check"
   },
   "dependencies": {
-    "astro": "^5.3.0",
     "@astrojs/mdx": "^4.0.0",
-    "@astrojs/sitemap": "^3.2.1"
+    "@astrojs/sitemap": "^3.2.1",
+    "astro": "^5.3.0"
+  },
+  "devDependencies": {
+    "js-yaml": "^4.1.1"
   }
 }

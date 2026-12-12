@@ -6,6 +6,9 @@ Dated log of what is locked and why, so nobody re-litigates settled questions. A
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-11 | Technical SEO and consolidation phase closed. Site and publishing in maintenance mode; no major SEO changes without a measurable reason | Next phase is national recognition, audience growth and measurable organic growth |
+| 2026-12-11 | ChatGPT owns newsletter security, directory outreach, backlinks and Discover research; Claude and coding agents own site and publishing maintenance and docs; the repo stays the shared source of truth | Eric's split of work across agents |
+| 2026-12-11 | Routine, reversible maintenance can merge after CI and preview; design, editorial publication, destructive, security-sensitive and paid changes need Eric | Fewer approval steps for routine work |
 | 2026-12-09 | Consolidation phase: repo is the single source of truth for code, brand and knowledge; `AGENTS.md` is the entry point for any AI agent | Portability; nothing depends on one AI platform's chat history |
 | 2026-12-09 | `main` is production; all changes via branch + pull request + Netlify preview + Eric's approval; `push.sh` retired | Production safety |
 | 2026-12-09 | No secrets in the repo; `.env` + `.env.example`; `check:secrets` in CI | The repo is public |

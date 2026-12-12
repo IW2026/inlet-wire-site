@@ -25,12 +25,22 @@ National discoverability (PR #6, merged 2026-12-11):
 ## Needs Eric (accounts)
 
 - Revoke any old GitHub personal access tokens kept in files; use GitHub Desktop or `gh auth login`.
-- Newsletter: the open security item on the live Apps Script (see Drive handover). High priority.
+- Newsletter: the open security item on the live Apps Script. High priority. Owner: ChatGPT (from 2026-12-11).
 - Paste the master description (`SHORT_DESCRIPTION` / `LONG_DESCRIPTION` in `src/lib/identity.ts`) into Spotify for Creators, Apple Podcasts Connect and other directories.
 - Confirm the Facebook page, then add it to `SAME_AS`.
 - Link the Mac folders so an agent can look for the unmerged Nov 2026 work (ListenOn component, Amazon/Pocket Casts links, chapters, Apple banner) and bring in the "Article Writer — Standalone Prompt Pack" and the ChatGPT handoff export.
 
-## Next
+## Growth work (owner: ChatGPT, from 2026-12-11)
+
+Eric approves anything that gets published. Log results in `docs/mentions.md`; Discover drafts follow `docs/guides/README.md` and stay unpublished until Eric approves.
+
+| Pri | Item | Effort | Notes |
+|---|---|---|---|
+| P1 | Backlinks: ask each past guest to link their episode page (note in `npm run promo`), log in `docs/mentions.md` | ongoing | Highest-value links |
+| P1 | Directory listings: Podchaser, Listen Notes, Podcast Index, FeedSpot Canada list | 1 to 2 h | Eric's accounts |
+| P1 | Discover guide 1 (BC indie music), then guide 2 (Canadian podcasts) | per guide | Eric writes and approves |
+
+## Next (site and publishing, maintenance mode)
 
 | Pri | Item | Effort | Notes |
 |---|---|---|---|
@@ -39,9 +49,6 @@ National discoverability (PR #6, merged 2026-12-11):
 | P2 | `npm run episode:new -- <spotify-url>`: fetch RSS/Apple/iHeart/durations, cover resize + WebP, OG card, frontmatter and transcript stubs | 10 to 14 h | Removes most manual lookups in `docs/publishing.md` |
 | P2 | Graphics engine (`tools/graphics`): HTML/CSS templates rendered by Playwright from episode data + `promo/<slug>.yml` quotes file. Editorial carousel, swipe carousel, cover, OG card first | 16 to 20 h | Replaces the Python OG script |
 | P2 | Graphics engine: story, YouTube thumbnail, named carousel formats, quote card | 10 to 14 h | |
-| P1 | Backlinks: ask each past guest to link their episode page (note in `npm run promo`), log in `docs/mentions.md` | ongoing | Highest-value links |
-| P1 | Directory listings: Podchaser, Listen Notes, Podcast Index, FeedSpot Canada list | 1 to 2 h | Eric's accounts |
-| P1 | Discover guide 1 (BC indie music), then guide 2 (Canadian podcasts) | per guide | Eric writes and approves |
 | P2 | Gallery carousels for earlier episodes | per episode | Eric asked for these |
 | P3 | Analytics step 1: Looker Studio (GA4 + Search Console) | 2 to 3 h | `docs/analytics.md` |
 | P3 | Analytics step 2: API pulls + platform CSVs + private dashboard | 15 to 25 h | |

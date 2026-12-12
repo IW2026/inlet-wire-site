@@ -10,6 +10,14 @@ Inlet Wire is an independent interview podcast and local media brand about BC (B
 - Hosting: Netlify. Every push to `main` builds and deploys to production. Pull requests get a Netlify deploy preview.
 - Repo: `github.com/IW2026/inlet-wire-site` (**public**).
 
+## Current phase (from 2026-12-11)
+
+The technical SEO and consolidation phase is complete. The focus now is national recognition, audience growth and measurable organic growth.
+
+- The website and publishing setup are in **maintenance mode**: keep them working, publish episodes, fix bugs, update docs.
+- **No major SEO changes without a measurable reason.** Point to the data first (Search Console, GA4, `npm run search:report`, a failing check). Write the reason in the PR.
+- Ownership of the growth work is listed under "People and roles" and in `docs/roadmap.md`.
+
 ## Golden rules
 
 1. **`main` is production.** Never push to `main` directly. Work on a branch, open a pull request, let CI and the Netlify preview run, and wait for Eric's approval before merging. Never force-push `main`.
@@ -89,4 +97,6 @@ An episode is `src/content/episodes/<slug>.md`. The slug is the URL (`/episodes/
 
 - **Eric Chan**: host, owner, final approver of everything that ships.
 - AI agents: implementation and workflow help only. Inlet Wire's public voice is human. AI never writes as Eric without his review.
-- The newsletter system is operated outside this repo's normal workflow (see `docs/newsletter.md`).
+- **ChatGPT** owns: newsletter security and operation (`docs/newsletter.md`), national directory outreach, the backlink plan, and Discover editorial research. Its results come back into this repo (`docs/mentions.md`, `docs/guides/`) so every agent works from the same record.
+- **Claude and other coding agents** own: website and publishing maintenance, checks, and keeping these docs current.
+- Whoever finishes a task updates the matching doc (roadmap, mentions, decisions) in the same change.

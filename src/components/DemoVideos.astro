@@ -1,0 +1,223 @@
+---
+/**
+ * DemoVideos: official demo videos plus a list of official links, for
+ * episodes about gear or products (first used for Dr. Scientist, ep. 29).
+ *
+ * Frontmatter:
+ *
+ *   demo_videos_title: "Hear the Pedals"
+ *   demo_videos:
+ *     - youtube_id: "pZsl3-eC6Sg"
+ *       label: "Frazz Dazzler: Hear the Accidental Discovery"
+ *       youtube_title: "Frazz Demo Jan 23 2017"   # exact YouTube title
+ *       channel: "Dr. Scientist Sounds"           # exact channel name
+ *       intro: "One or two sentences."
+ *       product_url: "https://..."
+ *       product_name: "Frazz Dazzler"
+ *   featured_links_title: "Explore Dr. Scientist"
+ *   featured_links:
+ *     - label: "Official website"
+ *       url: "https://..."
+ *       note: "drscientist.ca"
+ *
+ * Same click-to-load pattern as MusicVideos: a thumbnail until someone
+ * presses play, then a youtube-nocookie player. Nothing loads from YouTube
+ * before that click. Without JavaScript the thumbnail is a plain link.
+ * Uses its own data attribute so it never double-binds with MusicVideos.
+ */
+interface Video {
+  youtube_id: string;
+  label: string;
+  youtube_title: string;
+  channel: string;
+  intro?: string;
+  product_url?: string;
+  product_name?: string;
+}
+interface Link { label: string; url: string; note?: string }
+interface Props {
+  videosTitle?: string;
+  videos?: Video[];
+  linksTitle?: string;
+  links?: Link[];
+}
+const { videosTitle = "Watch", videos = [], linksTitle, links = [] } = Astro.props;
+---
+
+{videos.length > 0 && (
+  <section class="demo-videos-section" aria-labelledby="demoVideosTitle">
+    <div class="container prose">
+      <h2 id="demoVideosTitle">{videosTitle}</h2>
+      <div class="demo-videos">
+        {videos.map((v) => (
+          <article class="demo-card">
+            <h3 class="demo-card-label">{v.label}</h3>
+            {v.intro && <p class="demo-card-intro">{v.intro}</p>}
+            <a
+              class="demo-frame"
+              href={`https://www.youtube.com/watch?v=${v.youtube_id}`}
+              target="_blank"
+              rel="noopener"
+              data-demo-yt-id={v.youtube_id}
+              data-demo-yt-title={`${v.youtube_title} (${v.channel})`}
+              aria-label={`Play “${v.youtube_title}” by ${v.channel}`}
+            >
+              <img
+                src={`https://i.ytimg.com/vi/${v.youtube_id}/hqdefault.jpg`}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                width="480"
+                height="360"
+              />
+              <span class="demo-play" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
+              </span>
+            </a>
+            <p class="demo-credit">“{v.youtube_title}” · {v.channel} on YouTube</p>
+            <p class="demo-actions">
+              <a href={`https://www.youtube.com/watch?v=${v.youtube_id}`} target="_blank" rel="noopener">
+                Watch on YouTube<span class="sr-only">: {v.youtube_title}</span> →
+              </a>
+              {v.product_url && (
+                <a href={v.product_url} target="_blank" rel="noopener">
+                  {v.product_name ? `${v.product_name} official page` : "Official product page"} →
+                </a>
+              )}
+            </p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+{links.length > 0 && (
+  <section class="featured-links-section" aria-labelledby="featuredLinksTitle">
+    <div class="container prose">
+      <h2 id="featuredLinksTitle">{linksTitle ?? "Links"}</h2>
+      <ul class="featured-links">
+        {links.map((l) => (
+          <li>
+            <a href={l.url} target="_blank" rel="noopener">{l.label}</a>
+            {l.note && <span class="featured-link-note">{l.note}</span>}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}
+
+<style is:global>
+  /* Global on purpose: the player is added by script and would miss scoped styles. */
+  .demo-videos {
+    display: grid;
+    gap: var(--gap-lg);
+    margin-top: 1.25rem;
+  }
+  .demo-card {
+    border-top: 2px solid var(--ink);
+    padding-top: 1rem;
+  }
+  .demo-card-label {
+    margin: 0 0 0.4rem;
+  }
+  .demo-card-intro {
+    margin: 0 0 0.9rem;
+  }
+  .demo-frame {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 9;
+    background: var(--ink);
+    overflow: hidden;
+    border: 0;
+    text-decoration: none;
+  }
+  .demo-frame img,
+  .demo-frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    object-fit: cover;
+  }
+  .demo-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 68px;
+    height: 68px;
+    margin: -34px 0 0 -34px;
+    display: grid;
+    place-items: center;
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 50%;
+    transition: transform 0.15s ease;
+  }
+  .demo-frame:hover .demo-play,
+  .demo-frame:focus-visible .demo-play {
+    transform: scale(1.08);
+  }
+  .demo-frame:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+  }
+  .demo-credit {
+    margin: 0.6rem 0 0.3rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .demo-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.25rem;
+    margin: 0;
+    font-weight: 600;
+  }
+  .featured-links {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0;
+    display: grid;
+    gap: 0;
+  }
+  .featured-links li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .featured-links a {
+    font-weight: 600;
+  }
+  .featured-link-note {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+</style>
+
+<script>
+  // Swap the thumbnail for the real player only when someone presses play.
+  document.querySelectorAll<HTMLAnchorElement>("[data-demo-yt-id]").forEach((link) => {
+    link.addEventListener("click", (e) => {
+      e.preventDefault();
+      const iframe = document.createElement("iframe");
+      // autoplay=1 only starts the video the visitor just pressed play on.
+      iframe.src = `https://www.youtube-nocookie.com/embed/${link.dataset.demoYtId}?autoplay=1&rel=0`;
+      iframe.title = link.dataset.demoYtTitle || "Video";
+      iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      iframe.allowFullscreen = true;
+      iframe.referrerPolicy = "strict-origin-when-cross-origin";
+      const wrap = document.createElement("div");
+      wrap.className = link.className;
+      wrap.appendChild(iframe);
+      link.replaceWith(wrap);
+      iframe.focus();
+    });
+  });
+</script>

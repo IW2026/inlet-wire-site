@@ -3,6 +3,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import { getCollection, type CollectionEntry } from "astro:content";
 import FollowCTA from "../../components/FollowCTA.astro";
 import MusicVideos from "../../components/MusicVideos.astro";
+import DemoVideos from "../../components/DemoVideos.astro";
 import EpisodeGallery from "../../components/EpisodeGallery.astro";
 import NewsletterSignup from "../../components/NewsletterSignup.astro";
 import { regionForCity, genresForTags, durationLabel, isoDuration } from "../../lib/taxonomy";
@@ -254,6 +255,23 @@ const episodeJsonLd = {
   producer: { "@id": "https://inletwire.com/#organization" },
 };
 
+// VideoObject for official demo videos, only where the upload date and
+// length were copied from YouTube (see demo_videos in content/config.ts).
+const videoJsonLd = (ep.data.demo_videos ?? [])
+  .filter((v) => v.upload_date && v.duration)
+  .map((v) => ({
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    name: v.youtube_title,
+    description: v.intro ?? v.label,
+    thumbnailUrl: `https://i.ytimg.com/vi/${v.youtube_id}/hqdefault.jpg`,
+    uploadDate: v.upload_date!.toISOString(),
+    duration: v.duration,
+    embedUrl: `https://www.youtube-nocookie.com/embed/${v.youtube_id}`,
+    url: `https://www.youtube.com/watch?v=${v.youtube_id}`,
+    author: { "@type": "Organization", name: v.channel },
+  }));
+
 const breadcrumbJsonLd = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
@@ -272,7 +290,7 @@ const breadcrumbJsonLd = {
   ogImage={ep.data.og_image ?? ogCard}
   ogImageAlt={`${fullName} | Inlet Wire`}
   ogType="article"
-  jsonLd={[episodeJsonLd, breadcrumbJsonLd]}
+  jsonLd={[episodeJsonLd, breadcrumbJsonLd, ...videoJsonLd]}
   ogAudio={ep.data.anchor_audio_url}
   articlePublishedTime={ep.data.publish_date.toISOString()}
   articleModifiedTime={modified}
@@ -409,6 +427,16 @@ const breadcrumbJsonLd = {
         <Content />
       </div>
     </section>
+
+    <!-- Official demos + official links (demo_videos / featured_links frontmatter) -->
+    {((ep.data.demo_videos?.length ?? 0) > 0 || (ep.data.featured_links?.length ?? 0) > 0) && (
+      <DemoVideos
+        videosTitle={ep.data.demo_videos_title}
+        videos={ep.data.demo_videos}
+        linksTitle={ep.data.featured_links_title}
+        links={ep.data.featured_links}
+      />
+    )}
 
     <!-- From the episode: the episode's Instagram carousel (gallery frontmatter) -->
     {ep.data.gallery && ep.data.gallery.length > 0 && (

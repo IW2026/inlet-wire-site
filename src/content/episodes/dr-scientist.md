@@ -6,6 +6,8 @@ publish_date: 2026-12-14
 duration: "00:15:45"
 spotify_episode_id: "320wBJCWzkoLS2ljEkGj6r"
 anchor_audio_url: "https://anchor.fm/s/10edfd0cc/podcast/play/131390432/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-14%2F439392921-44100-2-feb1ca48b9f8b.m4a"
+youtube_episode_url: "https://www.youtube.com/watch?v=e3jssWMz_JI"
+iheart_episode_url: "https://www.iheart.com/podcast/1333-inlet-wire-322764626/episode/the-art-behind-the-sound-ryan-clarke-of-dr-scientist-352226165/"
 description: "Eric Chan talks with Ryan Clarke of Dr. Scientist, an independent guitar-pedal company based in BC’s Okanagan, about happy accidents, art, and running a small business."
 tags:
   - guitar-pedals
@@ -23,6 +25,7 @@ featured_playlist_id: "3o9Iy26RGOBBHNUxe8MXrO"
 artist_website: "https://www.drscientist.ca/"
 artist_instagram: "https://www.instagram.com/drscientistsounds/"
 artist_youtube: "https://www.youtube.com/@DrScientistSounds"
+artist_facebook: "https://www.facebook.com/drscientistsounds"
 seo_title: "The Art Behind the Sound: Ryan Clarke of Dr. Scientist"
 seo_description: "Ryan Clarke of Dr. Scientist shares the stories behind the Frazz Dazzler, Dungeon Crawler, creative accidents, and independent pedal making in BC."
 topics:

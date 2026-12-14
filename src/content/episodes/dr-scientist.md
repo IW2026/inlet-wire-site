@@ -5,6 +5,7 @@ episode_number: 29
 publish_date: 2026-12-14
 duration: "00:15:45"
 spotify_episode_id: "320wBJCWzkoLS2ljEkGj6r"
+apple_podcast_url: "https://podcasts.apple.com/us/podcast/the-art-behind-the-sound-ryan-clarke-of-dr-scientist/id1876137985?i=1000807503659&uo=4"
 anchor_audio_url: "https://anchor.fm/s/10edfd0cc/podcast/play/131390432/https%3A%2F%2Fd3ctxlq1ktw2nl.cloudfront.net%2Fstaging%2F2026-11-14%2F439392921-44100-2-feb1ca48b9f8b.m4a"
 youtube_episode_url: "https://www.youtube.com/watch?v=e3jssWMz_JI"
 iheart_episode_url: "https://www.iheart.com/podcast/1333-inlet-wire-322764626/episode/the-art-behind-the-sound-ryan-clarke-of-dr-scientist-352226165/"

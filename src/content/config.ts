@@ -63,6 +63,33 @@ const episodes = defineCollection({
       youtube_id: z.string().regex(/^[A-Za-z0-9_-]{11}$/),
       title: z.string(),
     })).optional(),
+    // Official demo videos for gear or products discussed in the episode
+    // (e.g. a pedal maker's own uploads). Shown after the article as
+    // click-to-load cards (see components/DemoVideos.astro). Only add videos
+    // published on the guest's own official channel. `youtube_title` and
+    // `channel` must match YouTube exactly; they are shown as attribution.
+    demo_videos_title: z.string().optional(),
+    demo_videos: z.array(z.object({
+      youtube_id: z.string().regex(/^[A-Za-z0-9_-]{11}$/),
+      label: z.string(),
+      youtube_title: z.string(),
+      channel: z.string(),
+      intro: z.string().optional(),
+      product_url: z.string().url().optional(),
+      product_name: z.string().optional(),
+      // Both from the YouTube page. With both set, the page also gets
+      // VideoObject structured data; leave them out if unverified.
+      upload_date: z.date().optional(),
+      duration: z.string().regex(/^PT(\d+H)?(\d+M)?(\d+S)?$/).optional(), // ISO 8601, e.g. PT2M33S
+    })).optional(),
+    // A titled list of verified official links (company site, products).
+    // Rendered by components/DemoVideos.astro after the demos.
+    featured_links_title: z.string().optional(),
+    featured_links: z.array(z.object({
+      label: z.string(),
+      url: z.string().url(),
+      note: z.string().optional(),
+    })).optional(),
     // "From the episode" gallery — editorial carousel slides.
     // Slides with is_cta_slide: true are suppressed on the website
     // (they are Instagram-only CTAs like "Listen on inletwire.com").

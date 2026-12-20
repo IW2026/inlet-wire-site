@@ -42,7 +42,7 @@ Where each platform value comes from:
 | `music_videos` | Artist's own YouTube video IDs (11 characters) + titles |
 | `upcoming_shows` | Only confirmed dates. Entries hide themselves after the date |
 | `related` | Optional hand-picked slugs for "More like this" |
-| `demo_videos`, `demo_videos_title` | Optional. Official product demos from the guest's own YouTube channel (gear makers, studios). Copy `youtube_title`, `channel`, `upload_date` and `duration` (ISO, e.g. `PT2M33S`) from the YouTube page; with the last two set the page also gets VideoObject data. See `components/DemoVideos.astro` |
+| `demo_videos`, `demo_videos_title` | Optional. Official product demos from the guest's own YouTube channel (gear makers, studios). Copy `youtube_title`, `channel`, `upload_date` and `duration` (ISO, e.g. `PT2M33S`) from the YouTube page; with the last two set the page also gets VideoObject data. `artist_youtube` must be set too: it is the video author's `url`, and `seo:check` fails without it. See `components/DemoVideos.astro` |
 | `featured_links`, `featured_links_title` | Optional. A titled list of verified official links (company site, product pages). Official pages only, no third-party sellers |
 
 Article body below the frontmatter: no H1 (the page renders the title), 400 to 600 words, `##` subheads, curly quotes and apostrophes as characters.

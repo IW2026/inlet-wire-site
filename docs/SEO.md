@@ -259,3 +259,13 @@ Only state what you've checked on the live page, with the date. As of 2026-12-11
 ### Discover
 
 `/discover/` is built (hub, guide template, `check:guides`) but generates no pages until a guide has `draft: false` and `editor_approved: true`. Workflow and briefs: `docs/guides/`.
+
+## 11. Structured data notes: author `url` (2026-12-19)
+
+Reason: Search Console flagged a non-critical Videos issue, missing field "url" (in "author").
+
+- VideoObject is only output by `src/pages/episodes/[slug].astro`, for `demo_videos` with a verified `upload_date` and `duration`. First used on Ep. 29 (Dr. Scientist).
+- The video `author` is the channel that made the video, not Inlet Wire or Eric. Its `url` is the episode's `artist_youtube`. If Inlet Wire ever publishes its own VideoObject (a Waves and Wire session, for example), the author is Inlet Wire or Eric: use `https://inletwire.com/` or `https://inletwire.com/about/`.
+- On episode pages, `publisher` now has `url: https://inletwire.com/`, and the artist entity has `url` from `artist_website` when that field is set.
+- Guests in `actor` have a name only. We don't store a personal URL for them, so leave it out rather than guess.
+- `npm run seo:check` fails if a VideoObject has no author `url`.

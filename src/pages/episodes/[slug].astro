@@ -183,6 +183,7 @@ const artistEntity = {
   "@type": artistType,
   "@id": `${episodeUrl}#artist`,
   name: ep.data.artist,
+  ...(ep.data.artist_website ? { url: ep.data.artist_website } : {}),
   ...(artistSameAs.length ? { sameAs: artistSameAs } : {}),
   ...(artistPlace
     ? artistType === "Person"
@@ -251,12 +252,15 @@ const episodeJsonLd = {
     "@type": "Organization",
     "@id": "https://inletwire.com/#organization",
     name: "Inlet Wire",
+    url: "https://inletwire.com/",
   },
   producer: { "@id": "https://inletwire.com/#organization" },
 };
 
 // VideoObject for official demo videos, only where the upload date and
 // length were copied from YouTube (see demo_videos in content/config.ts).
+// The author is the channel that made the video, not Inlet Wire. demo_videos
+// only allows the guest's own channel, so its URL is artist_youtube.
 const videoJsonLd = (ep.data.demo_videos ?? [])
   .filter((v) => v.upload_date && v.duration)
   .map((v) => ({
@@ -269,7 +273,11 @@ const videoJsonLd = (ep.data.demo_videos ?? [])
     duration: v.duration,
     embedUrl: `https://www.youtube-nocookie.com/embed/${v.youtube_id}`,
     url: `https://www.youtube.com/watch?v=${v.youtube_id}`,
-    author: { "@type": "Organization", name: v.channel },
+    author: {
+      "@type": "Organization",
+      name: v.channel,
+      ...(ep.data.artist_youtube ? { url: ep.data.artist_youtube } : {}),
+    },
   }));
 
 const breadcrumbJsonLd = {

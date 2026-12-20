@@ -123,6 +123,8 @@ for (const file of pages) {
           if (!node.associatedMedia) warns.push(`${where}: PodcastEpisode has no audio (associatedMedia)`);
           if (!node.duration) warns.push(`${where}: PodcastEpisode has no duration`);
         }
+        if (t === "VideoObject" && !node.author?.url)
+          errors.push(`${where}: VideoObject "${node.name}" has no author url (set artist_youtube on the episode)`);
       }
     } catch (e) {
       errors.push(`${where}: JSON-LD does not parse (${e.message})`);
